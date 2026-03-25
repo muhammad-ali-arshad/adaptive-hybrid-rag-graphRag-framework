@@ -1,0 +1,25 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# Generated / rebuildable stores (large + derived from your data)
+vectordb/
+graph/
+metadata/
+
+# Your local documents (put your docs here; keep sample-data instead)
+data/
+
+# Logs
+logs/
+
+# Experiment outputs (created by main.py)
+experiment_results.csv
+experiment_results*.csv
+

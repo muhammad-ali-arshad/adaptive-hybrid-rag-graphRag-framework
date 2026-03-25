@@ -1,0 +1,20 @@
+openai>=1.6.0
+python-dotenv>=1.0.0
+
+networkx>=3.2.1
+spacy>=3.7.4
+chromadb>=0.4.22
+
+# PDF reading (either works; code uses pdfplumber with PyPDF2 fallback)
+pdfplumber>=0.11.0
+PyPDF2>=3.0.1
+
+# Folder monitoring
+watchdog>=3.0.0
+
+# Utilities
+numpy>=1.25.0
+rich>=13.7.0
+
+# Optional visualization
+matplotlib>=3.8.0

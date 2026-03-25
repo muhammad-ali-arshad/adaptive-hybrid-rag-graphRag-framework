@@ -1,0 +1,1696 @@
+Test no 1
+
+
+PS C:\Users\muham\OneDrive\Desktop\Research-Projects\project1> .\.venv\Scripts\activate
+(.venv) PS C:\Users\muham\OneDrive\Desktop\Research-Projects\project1> python .\fixed_routing_runner.py
+
+[Warmup] Running one silent query through each approach...
+[Warmup] Done.
+
+
+####################################################
+RUN 1: ALL QUERIES -> SIMPLE RAG
+####################################################
+
+  01 | Simple RAG | retrieve=2.873s | llm=4.50s | total=7.37s | q=1. How do environmental governance frameworks, institutional capacity, and enfor
+  02 | Simple RAG | retrieve=0.307s | llm=1.75s | total=2.06s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | Simple RAG | retrieve=0.502s | llm=3.58s | total=4.08s | q=5. How do regulatory institutions and environmental courts contribute to enforci
+  04 | Simple RAG | retrieve=1.039s | llm=2.34s | total=3.38s | q=6. What is the Environmental Conservation Act 1995?
+  05 | Simple RAG | retrieve=0.413s | llm=2.34s | total=2.76s | q=7. How do stakeholder participation and public awareness impact environmental go
+  06 | Simple RAG | retrieve=0.321s | llm=2.15s | total=2.47s | q=8. What is the role of UNEP in environmental protection?
+  07 | Simple RAG | retrieve=0.310s | llm=1.63s | total=1.94s | q=9. How do climate change, economic policies, and environmental regulations inter
+  08 | Simple RAG | retrieve=0.315s | llm=1.53s | total=1.84s | q=10. What is Environmental Impact Assessment (EIA)?
+  09 | Simple RAG | retrieve=0.306s | llm=1.83s | total=2.14s | q=11. How do pollution control laws and monitoring systems work together to manage
+  10 | Simple RAG | retrieve=0.320s | llm=3.47s | total=3.79s | q=12. What are the main environmental issues in Bangladesh?
+  11 | Simple RAG | retrieve=0.314s | llm=3.91s | total=4.22s | q=13. How do legal frameworks and traditional knowledge systems integrate to suppo
+  12 | Simple RAG | retrieve=1.185s | llm=1.85s | total=3.04s | q=14. What is the function of environmental courts?
+  13 | Simple RAG | retrieve=0.521s | llm=2.19s | total=2.71s | q=15. How do policy implementation gaps contribute to environmental degradation in
+
+====================================================
+  RUN 1: ALL SIMPLE RAG
+====================================================
+  Queries        : 13
+  Total time     : 41.80s
+  Avg total      : 3.22s  (±1.48s std dev)
+  p50 total      : 2.76s
+  p95 total      : 4.22s
+  Avg retrieve   : 0.671s
+  Avg LLM        : 2.54s
+====================================================
+
+####################################################
+RUN 2: ALL QUERIES -> GRAPH RAG
+####################################################
+
+  01 | Graph RAG  | retrieve=0.026s | llm=2.92s | total=2.95s | q=1. How do environmental governance frameworks, institutional capacity, and enfor
+  02 | Graph RAG  | retrieve=0.016s | llm=2.52s | total=2.54s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | Graph RAG  | retrieve=0.019s | llm=2.45s | total=2.47s | q=5. How do regulatory institutions and environmental courts contribute to enforci
+  04 | Graph RAG  | retrieve=0.013s | llm=1.62s | total=1.63s | q=6. What is the Environmental Conservation Act 1995?
+  05 | Graph RAG  | retrieve=0.019s | llm=2.07s | total=2.09s | q=7. How do stakeholder participation and public awareness impact environmental go
+  06 | Graph RAG  | retrieve=0.018s | llm=8.54s | total=8.56s | q=8. What is the role of UNEP in environmental protection?
+  07 | Graph RAG  | retrieve=0.026s | llm=3.26s | total=3.28s | q=9. How do climate change, economic policies, and environmental regulations inter
+  08 | Graph RAG  | retrieve=0.018s | llm=2.22s | total=2.24s | q=10. What is Environmental Impact Assessment (EIA)?
+  09 | Graph RAG  | retrieve=0.022s | llm=2.35s | total=2.38s | q=11. How do pollution control laws and monitoring systems work together to manage
+  10 | Graph RAG  | retrieve=0.016s | llm=4.07s | total=4.08s | q=12. What are the main environmental issues in Bangladesh?
+  11 | Graph RAG  | retrieve=0.017s | llm=2.14s | total=2.15s | q=13. How do legal frameworks and traditional knowledge systems integrate to suppo
+  12 | Graph RAG  | retrieve=0.016s | llm=2.84s | total=2.86s | q=14. What is the function of environmental courts?
+  13 | Graph RAG  | retrieve=0.019s | llm=2.31s | total=2.33s | q=15. How do policy implementation gaps contribute to environmental degradation in
+
+====================================================
+  RUN 2: ALL GRAPH RAG
+====================================================
+  Queries        : 13
+  Total time     : 39.56s
+  Avg total      : 3.04s  (±1.77s std dev)
+  p50 total      : 2.47s
+  p95 total      : 4.08s
+  Avg retrieve   : 0.019s
+  Avg LLM        : 3.02s
+====================================================
+
+####################################################
+RUN 3: FIXED MIXED ROUTING (odd=Graph RAG, even=Simple RAG)
+####################################################
+
+  01 | Graph RAG  | retrieve=0.022s | llm=2.47s | total=2.49s | q=1. How do environmental governance frameworks, institutional capacity, and enfor
+  02 | Simple RAG | retrieve=4.620s | llm=1.57s | total=6.19s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | Graph RAG  | retrieve=0.016s | llm=2.70s | total=2.71s | q=5. How do regulatory institutions and environmental courts contribute to enforci
+  04 | Simple RAG | retrieve=0.629s | llm=1.63s | total=2.26s | q=6. What is the Environmental Conservation Act 1995?
+  05 | Graph RAG  | retrieve=0.015s | llm=1.86s | total=1.87s | q=7. How do stakeholder participation and public awareness impact environmental go
+  06 | Simple RAG | retrieve=0.296s | llm=1.77s | total=2.06s | q=8. What is the role of UNEP in environmental protection?
+  07 | Graph RAG  | retrieve=0.019s | llm=2.40s | total=2.42s | q=9. How do climate change, economic policies, and environmental regulations inter
+  08 | Simple RAG | retrieve=0.309s | llm=1.74s | total=2.05s | q=10. What is Environmental Impact Assessment (EIA)?
+  09 | Graph RAG  | retrieve=0.020s | llm=2.84s | total=2.86s | q=11. How do pollution control laws and monitoring systems work together to manage
+  10 | Simple RAG | retrieve=0.319s | llm=1.37s | total=1.69s | q=12. What are the main environmental issues in Bangladesh?
+  11 | Graph RAG  | retrieve=0.015s | llm=1.69s | total=1.71s | q=13. How do legal frameworks and traditional knowledge systems integrate to suppo
+  12 | Simple RAG | retrieve=1.121s | llm=1.43s | total=2.55s | q=14. What is the function of environmental courts?
+  13 | Graph RAG  | retrieve=0.016s | llm=2.05s | total=2.07s | q=15. How do policy implementation gaps contribute to environmental degradation in
+
+====================================================
+  RUN 3: FIXED MIXED (odd=Graph RAG, even=Simple RAG)
+====================================================
+  Queries        : 13
+  Total time     : 32.92s
+  Avg total      : 2.53s  (±1.16s std dev)
+  p50 total      : 2.26s
+  p95 total      : 2.86s
+  Avg retrieve   : 0.570s
+  Avg LLM        : 1.96s
+====================================================
+
+====================================================
+  RETRIEVAL TIME COMPARISON (avg across runs)
+====================================================
+  Simple RAG avg retrieve : 0.671s
+  Graph RAG  avg retrieve : 0.019s
+  Graph overhead          : -0.652s  (-97.2%)
+====================================================
+(.venv) PS C:\Users\muham\OneDrive\Desktop\Research-Projects\project1> 
+
+(.venv) PS C:\Users\muham\OneDrive\Desktop\Research-Projects\project1> python .\fixed_routing_runner.py
+
+[Warmup] Running one silent query through each approach...
+[Warmup] Done.
+
+
+####################################################
+RUN 1: ALL QUERIES -> SIMPLE RAG
+####################################################
+
+  01 | Simple RAG | retrieve=3.186s | llm=2.46s | total=5.65s | q=1. How do environmental governance frameworks, institutional capacity, and enfor
+  02 | Simple RAG | retrieve=0.411s | llm=1.83s | total=2.24s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | Simple RAG | retrieve=0.523s | llm=5.43s | total=5.95s | q=3. How do regulatory gaps, overlapping mandates, and weak institutional coordina
+  04 | Simple RAG | retrieve=2.291s | llm=1.60s | total=3.89s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | Simple RAG | retrieve=0.517s | llm=3.48s | total=4.00s | q=5. How do stakeholder participation, civil society engagement, and multi-stakeho
+  06 | Simple RAG | retrieve=0.610s | llm=2.77s | total=3.38s | q=6. What is the role of UNEP in environmental protection?
+  07 | Simple RAG | retrieve=0.309s | llm=3.23s | total=3.54s | q=7. How do climate change vulnerabilities, geographic exposure, and socioeconomic
+  08 | Simple RAG | retrieve=0.281s | llm=1.81s | total=2.09s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | Simple RAG | retrieve=3.789s | llm=1.85s | total=5.64s | q=9. How do pollution control laws, monitoring systems, and enforcement agencies w
+  10 | Simple RAG | retrieve=0.415s | llm=1.94s | total=2.36s | q=10. What are the main environmental issues in Bangladesh?
+  11 | Simple RAG | retrieve=0.306s | llm=2.88s | total=3.19s | q=11. How do legal frameworks governing wildlife conservation, biodiversity protec
+  12 | Simple RAG | retrieve=0.305s | llm=1.62s | total=1.92s | q=12. What is the function of environmental courts in Bangladesh?
+  13 | Simple RAG | retrieve=0.416s | llm=3.79s | total=4.21s | q=14. What are the key provisions of the Bangladesh Wildlife Conservation and Secu
+  14 | Simple RAG | retrieve=1.119s | llm=8.10s | total=9.22s | q=15. How do international environmental conventions, multilateral agreements, and
+  15 | Simple RAG | retrieve=1.147s | llm=1.81s | total=2.95s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | Simple RAG | retrieve=0.271s | llm=3.52s | total=3.79s | q=17. How do institutional power imbalances, transparency deficits, and accountabi
+  17 | Simple RAG | retrieve=0.314s | llm=1.74s | total=2.06s | q=18. What are Ecologically Critical Areas (ECAs) under the Bangladesh Environment
+  18 | Simple RAG | retrieve=0.508s | llm=3.07s | total=3.58s | q=19. How do economic development pressures, rapid industrialization, and urbaniza
+  19 | Simple RAG | retrieve=0.622s | llm=4.20s | total=4.82s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | Simple RAG | retrieve=0.312s | llm=2.75s | total=3.06s | q=21. How do the Environment Court Act 2010's jurisdictional limitations, procedur
+  21 | Simple RAG | retrieve=0.321s | llm=1.93s | total=2.25s | q=22. What is the role of the Department of Environment (DoE) in Bangladesh?
+  22 | Simple RAG | retrieve=0.617s | llm=2.67s | total=3.29s | q=23. How do community protocols, traditional knowledge systems, and indigenous la
+  23 | Simple RAG | retrieve=0.405s | llm=1.84s | total=2.25s | q=24. What is the Medical Waste Management and Processing Rules 2008?
+  24 | Simple RAG | retrieve=0.309s | llm=2.45s | total=2.76s | q=25. How do ozone layer protection regulations, international phase-out schedules
+  25 | Simple RAG | retrieve=0.412s | llm=2.35s | total=2.76s | q=26. What are the main goals of the National Environmental Management Action Plan
+  26 | Simple RAG | retrieve=0.330s | llm=2.13s | total=2.46s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from genetically mo
+  27 | Simple RAG | retrieve=0.948s | llm=1.52s | total=2.46s | q=28. What are the Environmental Conservation Rules 1997 in Bangladesh?
+  28 | Simple RAG | retrieve=0.405s | llm=1.73s | total=2.14s | q=29. How does UNEP's engagement with indigenous peoples, free prior and informed
+  29 | Simple RAG | retrieve=0.517s | llm=1.33s | total=1.85s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | Simple RAG | retrieve=0.516s | llm=2.16s | total=2.67s | q=31. How do brick kiln regulation, technology modernization requirements, and emi
+  31 | Simple RAG | retrieve=0.421s | llm=1.62s | total=2.04s | q=32. What are the key objectives of the National Water Policy of Bangladesh 1998?
+  32 | Simple RAG | retrieve=0.314s | llm=3.27s | total=3.59s | q=33. How do poverty, rural dependence on natural resources, and environmental deg
+  33 | Simple RAG | retrieve=0.412s | llm=1.53s | total=1.94s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | Simple RAG | retrieve=0.322s | llm=2.85s | total=3.18s | q=35. How do the overlapping mandates of multiple government ministries, sectoral
+  35 | Simple RAG | retrieve=0.319s | llm=1.53s | total=1.85s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | Simple RAG | retrieve=0.407s | llm=3.17s | total=3.58s | q=37. How do enforcement challenges, vested interests, and inspector manipulation
+  37 | Simple RAG | retrieve=0.515s | llm=1.33s | total=1.85s | q=38. What are National Environmental Quality Standards (NEQS) in Pakistan?
+  38 | Simple RAG | retrieve=0.320s | llm=2.54s | total=2.86s | q=39. How do the UNEP Poverty-Environment Initiative programs in Guatemala and Taj
+  39 | Simple RAG | retrieve=1.336s | llm=1.74s | total=3.07s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | Simple RAG | retrieve=1.239s | llm=5.31s | total=6.55s | q=41. How do climate finance mechanisms, nationally determined contributions, and
+  41 | Simple RAG | retrieve=1.139s | llm=1.53s | total=2.67s | q=42. What is the Intergovernmental Platform on Biodiversity and Ecosystem Service
+  42 | Simple RAG | retrieve=0.315s | llm=6.13s | total=6.45s | q=43. How do water rights allocation, river basin management, and inter-sectoral c
+  43 | Simple RAG | retrieve=0.515s | llm=2.04s | total=2.56s | q=44. What is the role of the Ministry of Environment and Forests in Bangladesh?
+  44 | Simple RAG | retrieve=0.314s | llm=3.07s | total=3.38s | q=45. How do regulatory frameworks for medical waste management, divisional author
+  45 | Simple RAG | retrieve=0.413s | llm=2.04s | total=2.45s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | Simple RAG | retrieve=0.631s | llm=2.07s | total=2.70s | q=47. How do short-lived climate pollutants such as black carbon, methane, and HFC
+  47 | Simple RAG | retrieve=0.251s | llm=1.45s | total=1.70s | q=48. What is the Bangladesh Climate Change Strategy and Action Plan (BCCSAP)?
+  48 | Simple RAG | retrieve=0.323s | llm=2.14s | total=2.47s | q=49. How do the structural weaknesses of the Bangladesh Environment Court Act 201
+  49 | Simple RAG | retrieve=0.304s | llm=1.23s | total=1.54s | q=50. What is the Lifeweb Project implemented by UNEP in Central Africa?
+
+====================================================
+  RUN 1: ALL SIMPLE RAG
+====================================================
+  Queries        : 49
+  Total time     : 158.83s
+  Avg total      : 3.24s  (±1.51s std dev)
+  p50 total      : 2.76s
+  p95 total      : 5.95s
+  Avg retrieve   : 0.658s
+  Avg LLM        : 2.58s
+====================================================
+
+####################################################
+RUN 2: ALL QUERIES -> GRAPH RAG
+####################################################
+
+  01 | Graph RAG  | retrieve=0.028s | llm=2.96s | total=2.98s | q=1. How do environmental governance frameworks, institutional capacity, and enfor
+  02 | Graph RAG  | retrieve=0.019s | llm=2.11s | total=2.13s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | Graph RAG  | retrieve=0.031s | llm=2.33s | total=2.36s | q=3. How do regulatory gaps, overlapping mandates, and weak institutional coordina
+  04 | Graph RAG  | retrieve=0.017s | llm=2.13s | total=2.15s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | Graph RAG  | retrieve=0.032s | llm=2.73s | total=2.76s | q=5. How do stakeholder participation, civil society engagement, and multi-stakeho
+  06 | Graph RAG  | retrieve=0.015s | llm=1.72s | total=1.74s | q=6. What is the role of UNEP in environmental protection?
+  07 | Graph RAG  | retrieve=0.034s | llm=2.52s | total=2.56s | q=7. How do climate change vulnerabilities, geographic exposure, and socioeconomic
+  08 | Graph RAG  | retrieve=0.014s | llm=1.63s | total=1.64s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | Graph RAG  | retrieve=43.231s | llm=2.34s | total=45.57s | q=9. How do pollution control laws, monitoring systems, and enforcement agencies w
+  10 | Graph RAG  | retrieve=0.020s | llm=2.05s | total=2.07s | q=10. What are the main environmental issues in Bangladesh?
+  11 | Graph RAG  | retrieve=0.029s | llm=3.03s | total=3.06s | q=11. How do legal frameworks governing wildlife conservation, biodiversity protec
+  12 | Graph RAG  | retrieve=0.017s | llm=2.25s | total=2.27s | q=12. What is the function of environmental courts in Bangladesh?
+  13 | Graph RAG  | retrieve=106.950s | llm=2.39s | total=109.34s | q=14. What are the key provisions of the Bangladesh Wildlife Conservation and Secu
+  14 | Graph RAG  | retrieve=0.029s | llm=3.35s | total=3.38s | q=15. How do international environmental conventions, multilateral agreements, and
+  15 | Graph RAG  | retrieve=0.018s | llm=2.05s | total=2.07s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | Graph RAG  | retrieve=0.036s | llm=1.90s | total=1.93s | q=17. How do institutional power imbalances, transparency deficits, and accountabi
+  17 | Graph RAG  | retrieve=0.019s | llm=1.83s | total=1.85s | q=18. What are Ecologically Critical Areas (ECAs) under the Bangladesh Environment
+  18 | Graph RAG  | retrieve=0.027s | llm=2.21s | total=2.24s | q=19. How do economic development pressures, rapid industrialization, and urbaniza
+  19 | Graph RAG  | retrieve=0.020s | llm=2.45s | total=2.47s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | Graph RAG  | retrieve=0.028s | llm=2.52s | total=2.55s | q=21. How do the Environment Court Act 2010's jurisdictional limitations, procedur
+  21 | Graph RAG  | retrieve=0.021s | llm=1.84s | total=1.86s | q=22. What is the role of the Department of Environment (DoE) in Bangladesh?
+  22 | Graph RAG  | retrieve=0.025s | llm=3.08s | total=3.10s | q=23. How do community protocols, traditional knowledge systems, and indigenous la
+  23 | Graph RAG  | retrieve=49.663s | llm=1.82s | total=51.49s | q=24. What is the Medical Waste Management and Processing Rules 2008?
+  24 | Graph RAG  | retrieve=0.032s | llm=3.03s | total=3.06s | q=25. How do ozone layer protection regulations, international phase-out schedules
+  25 | Graph RAG  | retrieve=0.021s | llm=1.82s | total=1.84s | q=26. What are the main goals of the National Environmental Management Action Plan
+  26 | Graph RAG  | retrieve=0.029s | llm=2.32s | total=2.35s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from genetically mo
+  27 | Graph RAG  | retrieve=0.017s | llm=1.93s | total=1.95s | q=28. What are the Environmental Conservation Rules 1997 in Bangladesh?
+  28 | Graph RAG  | retrieve=0.030s | llm=1.83s | total=1.86s | q=29. How does UNEP's engagement with indigenous peoples, free prior and informed
+  29 | Graph RAG  | retrieve=0.015s | llm=1.21s | total=1.22s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | Graph RAG  | retrieve=0.027s | llm=1.91s | total=1.94s | q=31. How do brick kiln regulation, technology modernization requirements, and emi
+  31 | Graph RAG  | retrieve=0.022s | llm=1.21s | total=1.23s | q=32. What are the key objectives of the National Water Policy of Bangladesh 1998?
+  32 | Graph RAG  | retrieve=0.026s | llm=2.43s | total=2.45s | q=33. How do poverty, rural dependence on natural resources, and environmental deg
+  33 | Graph RAG  | retrieve=0.015s | llm=1.74s | total=1.75s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | Graph RAG  | retrieve=0.032s | llm=1.80s | total=1.83s | q=35. How do the overlapping mandates of multiple government ministries, sectoral
+  35 | Graph RAG  | retrieve=0.017s | llm=1.42s | total=1.44s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | Graph RAG  | retrieve=0.030s | llm=3.35s | total=3.38s | q=37. How do enforcement challenges, vested interests, and inspector manipulation
+  37 | Graph RAG  | retrieve=0.018s | llm=1.51s | total=1.53s | q=38. What are National Environmental Quality Standards (NEQS) in Pakistan?
+  38 | Graph RAG  | retrieve=0.026s | llm=1.83s | total=1.85s | q=39. How do the UNEP Poverty-Environment Initiative programs in Guatemala and Taj
+  39 | Graph RAG  | retrieve=37.379s | llm=2.13s | total=39.51s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | Graph RAG  | retrieve=0.031s | llm=3.98s | total=4.01s | q=41. How do climate finance mechanisms, nationally determined contributions, and
+  41 | Graph RAG  | retrieve=0.016s | llm=1.71s | total=1.73s | q=42. What is the Intergovernmental Platform on Biodiversity and Ecosystem Service
+  42 | Graph RAG  | retrieve=0.026s | llm=2.49s | total=2.52s | q=43. How do water rights allocation, river basin management, and inter-sectoral c
+  43 | Graph RAG  | retrieve=0.021s | llm=1.87s | total=1.89s | q=44. What is the role of the Ministry of Environment and Forests in Bangladesh?
+  44 | Graph RAG  | retrieve=0.032s | llm=2.43s | total=2.46s | q=45. How do regulatory frameworks for medical waste management, divisional author
+  45 | Graph RAG  | retrieve=77.080s | llm=2.39s | total=79.47s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | Graph RAG  | retrieve=0.035s | llm=2.61s | total=2.65s | q=47. How do short-lived climate pollutants such as black carbon, methane, and HFC
+  47 | Graph RAG  | retrieve=0.017s | llm=2.54s | total=2.56s | q=48. What is the Bangladesh Climate Change Strategy and Action Plan (BCCSAP)?
+  48 | Graph RAG  | retrieve=0.033s | llm=2.31s | total=2.34s | q=49. How do the structural weaknesses of the Bangladesh Environment Court Act 201
+  49 | Graph RAG  | retrieve=0.018s | llm=1.83s | total=1.85s | q=50. What is the Lifeweb Project implemented by UNEP in Central Africa?
+
+====================================================
+  RUN 2: ALL GRAPH RAG
+====================================================
+  Queries        : 49
+  Total time     : 424.24s
+  Avg total      : 8.66s  (±20.98s std dev)
+  p50 total      : 2.27s
+  p95 total      : 45.57s
+  Avg retrieve   : 6.436s
+  Avg LLM        : 2.22s
+====================================================
+
+####################################################
+RUN 3: FIXED MIXED ROUTING (odd=Graph RAG, even=Simple RAG)
+####################################################
+
+  01 | Graph RAG  | retrieve=0.023s | llm=2.24s | total=2.26s | q=1. How do environmental governance frameworks, institutional capacity, and enfor
+  02 | Simple RAG | retrieve=0.333s | llm=1.60s | total=1.94s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | Graph RAG  | retrieve=0.022s | llm=3.36s | total=3.38s | q=3. How do regulatory gaps, overlapping mandates, and weak institutional coordina
+  04 | Simple RAG | retrieve=0.512s | llm=1.88s | total=2.40s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | Graph RAG  | retrieve=0.025s | llm=3.72s | total=3.75s | q=5. How do stakeholder participation, civil society engagement, and multi-stakeho
+  06 | Simple RAG | retrieve=0.418s | llm=2.24s | total=2.66s | q=6. What is the role of UNEP in environmental protection?
+  07 | Graph RAG  | retrieve=0.026s | llm=3.98s | total=4.01s | q=7. How do climate change vulnerabilities, geographic exposure, and socioeconomic
+  08 | Simple RAG | retrieve=0.620s | llm=5.22s | total=5.84s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | Graph RAG  | retrieve=634.190s | llm=3.02s | total=637.21s | q=9. How do pollution control laws, monitoring systems, and enforcement agencies w
+  10 | Simple RAG | retrieve=0.671s | llm=4.66s | total=5.33s | q=10. What are the main environmental issues in Bangladesh?
+  11 | Graph RAG  | retrieve=0.050s | llm=1.99s | total=2.04s | q=11. How do legal frameworks governing wildlife conservation, biodiversity protec
+  12 | Simple RAG | retrieve=0.803s | llm=1.55s | total=2.36s | q=12. What is the function of environmental courts in Bangladesh?
+  13 | Graph RAG  | retrieve=39.972s | llm=1.83s | total=41.80s | q=14. What are the key provisions of the Bangladesh Wildlife Conservation and Secu
+  14 | Simple RAG | retrieve=0.916s | llm=2.05s | total=2.97s | q=15. How do international environmental conventions, multilateral agreements, and
+  15 | Graph RAG  | retrieve=0.020s | llm=1.60s | total=1.62s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | Simple RAG | retrieve=0.308s | llm=3.47s | total=3.78s | q=17. How do institutional power imbalances, transparency deficits, and accountabi
+  17 | Graph RAG  | retrieve=0.021s | llm=1.75s | total=1.77s | q=18. What are Ecologically Critical Areas (ECAs) under the Bangladesh Environment
+  18 | Simple RAG | retrieve=2.230s | llm=2.06s | total=4.29s | q=19. How do economic development pressures, rapid industrialization, and urbaniza
+  19 | Graph RAG  | retrieve=0.022s | llm=1.92s | total=1.94s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | Simple RAG | retrieve=0.407s | llm=2.59s | total=3.00s | q=21. How do the Environment Court Act 2010's jurisdictional limitations, procedur
+  21 | Graph RAG  | retrieve=0.024s | llm=1.68s | total=1.70s | q=22. What is the role of the Department of Environment (DoE) in Bangladesh?
+  22 | Simple RAG | retrieve=0.339s | llm=2.53s | total=2.87s | q=23. How do community protocols, traditional knowledge systems, and indigenous la
+  23 | Graph RAG  | retrieve=74.411s | llm=2.05s | total=76.46s | q=24. What is the Medical Waste Management and Processing Rules 2008?
+  24 | Simple RAG | retrieve=0.314s | llm=2.59s | total=2.91s | q=25. How do ozone layer protection regulations, international phase-out schedules
+  25 | Graph RAG  | retrieve=0.019s | llm=1.72s | total=1.74s | q=26. What are the main goals of the National Environmental Management Action Plan
+  26 | Simple RAG | retrieve=0.418s | llm=4.60s | total=5.02s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from genetically mo
+  27 | Graph RAG  | retrieve=0.017s | llm=1.63s | total=1.64s | q=28. What are the Environmental Conservation Rules 1997 in Bangladesh?
+  28 | Simple RAG | retrieve=0.355s | llm=1.89s | total=2.24s | q=29. How does UNEP's engagement with indigenous peoples, free prior and informed
+  29 | Graph RAG  | retrieve=0.018s | llm=1.73s | total=1.75s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | Simple RAG | retrieve=0.306s | llm=1.83s | total=2.14s | q=31. How do brick kiln regulation, technology modernization requirements, and emi
+  31 | Graph RAG  | retrieve=0.022s | llm=1.42s | total=1.44s | q=32. What are the key objectives of the National Water Policy of Bangladesh 1998?
+  32 | Simple RAG | retrieve=0.449s | llm=3.97s | total=4.42s | q=33. How do poverty, rural dependence on natural resources, and environmental deg
+  33 | Graph RAG  | retrieve=0.015s | llm=1.91s | total=1.92s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | Simple RAG | retrieve=0.457s | llm=2.32s | total=2.78s | q=35. How do the overlapping mandates of multiple government ministries, sectoral
+  35 | Graph RAG  | retrieve=0.017s | llm=1.41s | total=1.43s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | Simple RAG | retrieve=0.421s | llm=2.66s | total=3.08s | q=37. How do enforcement challenges, vested interests, and inspector manipulation
+  37 | Graph RAG  | retrieve=0.020s | llm=1.50s | total=1.52s | q=38. What are National Environmental Quality Standards (NEQS) in Pakistan?
+  38 | Simple RAG | retrieve=3.717s | llm=2.22s | total=5.94s | q=39. How do the UNEP Poverty-Environment Initiative programs in Guatemala and Taj
+  39 | Graph RAG  | retrieve=109.459s | llm=1.86s | total=111.32s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | Simple RAG | retrieve=0.743s | llm=3.87s | total=4.61s | q=41. How do climate finance mechanisms, nationally determined contributions, and
+  41 | Graph RAG  | retrieve=0.018s | llm=2.03s | total=2.05s | q=42. What is the Intergovernmental Platform on Biodiversity and Ecosystem Service
+  42 | Simple RAG | retrieve=0.669s | llm=3.32s | total=3.99s | q=43. How do water rights allocation, river basin management, and inter-sectoral c
+  43 | Graph RAG  | retrieve=0.021s | llm=1.82s | total=1.84s | q=44. What is the role of the Ministry of Environment and Forests in Bangladesh?
+  44 | Simple RAG | retrieve=8.712s | llm=3.38s | total=12.09s | q=45. How do regulatory frameworks for medical waste management, divisional author
+  45 | Graph RAG  | retrieve=77.064s | llm=1.99s | total=79.06s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | Simple RAG | retrieve=0.921s | llm=1.94s | total=2.86s | q=47. How do short-lived climate pollutants such as black carbon, methane, and HFC
+  47 | Graph RAG  | retrieve=0.018s | llm=1.72s | total=1.74s | q=48. What is the Bangladesh Climate Change Strategy and Action Plan (BCCSAP)?
+  48 | Simple RAG | retrieve=0.257s | llm=2.81s | total=3.06s | q=49. How do the structural weaknesses of the Bangladesh Environment Court Act 201
+  49 | Graph RAG  | retrieve=0.020s | llm=1.21s | total=1.23s | q=50. What is the Lifeweb Project implemented by UNEP in Central Africa?
+
+====================================================
+  RUN 3: FIXED MIXED (odd=Graph RAG, even=Simple RAG)
+====================================================
+  Queries        : 49
+  Total time     : 1079.17s
+  Avg total      : 22.02s  (±92.31s std dev)
+  p50 total      : 2.86s
+  p95 total      : 76.46s
+  Avg retrieve   : 19.609s
+  Avg LLM        : 2.42s
+====================================================
+
+####################################################
+RUN 4: LLM-CLASSIFIED ROUTING (gpt-4o-mini)
+  simple  -> Simple RAG
+  complex -> Graph RAG
+####################################################
+
+  01 | cls=complex | Graph RAG  | classify=1.513s | retrieve=0.032s | llm=2.33s | total=2.36s | q=1. How do environmental governance frameworks, institutional capa
+  02 | cls=simple  | Simple RAG | classify=1.302s | retrieve=1.166s | llm=1.45s | total=2.61s | q=2. What is the Pakistan Environmental Protection Act 1997?      
+  03 | cls=complex | Graph RAG  | classify=0.696s | retrieve=0.021s | llm=3.17s | total=3.19s | q=3. How do regulatory gaps, overlapping mandates, and weak institu
+  04 | cls=simple  | Simple RAG | classify=0.795s | retrieve=0.944s | llm=1.62s | total=2.57s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | cls=complex | Graph RAG  | classify=0.708s | retrieve=0.029s | llm=2.13s | total=2.16s | q=5. How do stakeholder participation, civil society engagement, an
+  06 | cls=simple  | Simple RAG | classify=0.712s | retrieve=0.936s | llm=2.34s | total=3.27s | q=6. What is the role of UNEP in environmental protection?        
+  07 | cls=complex | Graph RAG  | classify=0.812s | retrieve=0.024s | llm=5.62s | total=5.65s | q=7. How do climate change vulnerabilities, geographic exposure, an
+  08 | cls=simple  | Simple RAG | classify=2.144s | retrieve=0.928s | llm=1.42s | total=2.35s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | cls=complex | Graph RAG  | classify=0.720s | retrieve=62.119s | llm=2.42s | total=64.54s | q=9. How do pollution control laws, monitoring systems, and enforce
+  10 | cls=complex | Graph RAG  | classify=0.824s | retrieve=0.017s | llm=1.69s | total=1.71s | q=10. What are the main environmental issues in Bangladesh?       
+  11 | cls=complex | Graph RAG  | classify=0.927s | retrieve=0.023s | llm=2.33s | total=2.36s | q=11. How do legal frameworks governing wildlife conservation, biod
+  12 | cls=simple  | Simple RAG | classify=0.816s | retrieve=0.553s | llm=1.50s | total=2.06s | q=12. What is the function of environmental courts in Bangladesh? 
+  13 | cls=simple  | Simple RAG | classify=0.497s | retrieve=0.247s | llm=1.73s | total=1.97s | q=14. What are the key provisions of the Bangladesh Wildlife Conser
+  14 | cls=complex | Graph RAG  | classify=0.697s | retrieve=0.020s | llm=3.28s | total=3.30s | q=15. How do international environmental conventions, multilateral
+
+  15 | cls=simple  | Simple RAG | classify=0.797s | retrieve=0.601s | llm=1.45s | total=2.05s | q=16. What is the National Environment Policy of Bangladesh 1992? 
+  16 | cls=complex | Graph RAG  | classify=0.702s | retrieve=0.024s | llm=1.53s | total=1.55s | q=17. How do institutional power imbalances, transparency deficits,
+  17 | cls=simple  | Simple RAG | classify=0.613s | retrieve=0.312s | llm=1.53s | total=1.84s | q=18. What are Ecologically Critical Areas (ECAs) under the Banglad
+  18 | cls=complex | Graph RAG  | classify=1.131s | retrieve=0.021s | llm=2.25s | total=2.27s | q=19. How do economic development pressures, rapid industrializatio
+  19 | cls=simple  | Simple RAG | classify=0.802s | retrieve=1.542s | llm=1.95s | total=3.49s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | cls=complex | Graph RAG  | classify=0.605s | retrieve=0.022s | llm=3.07s | total=3.09s | q=21. How do the Environment Court Act 2010's jurisdictional limita
+  21 | cls=simple  | Simple RAG | classify=0.635s | retrieve=0.572s | llm=2.17s | total=2.74s | q=22. What is the role of the Department of Environment (DoE) in Ba
+  22 | cls=complex | Graph RAG  | classify=0.899s | retrieve=0.023s | llm=2.03s | total=2.05s | q=23. How do community protocols, traditional knowledge systems, an
+  23 | cls=simple  | Simple RAG | classify=0.624s | retrieve=0.414s | llm=1.42s | total=1.84s | q=24. What is the Medical Waste Management and Processing Rules 200
+  24 | cls=complex | Graph RAG  | classify=0.620s | retrieve=0.026s | llm=2.33s | total=2.36s | q=25. How do ozone layer protection regulations, international phas
+  25 | cls=simple  | Simple RAG | classify=0.708s | retrieve=0.530s | llm=2.03s | total=2.56s | q=26. What are the main goals of the National Environmental Managem
+  26 | cls=complex | Graph RAG  | classify=0.524s | retrieve=0.020s | llm=2.22s | total=2.24s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from
+  27 | cls=simple  | Simple RAG | classify=0.713s | retrieve=0.612s | llm=1.89s | total=2.50s | q=28. What are the Environmental Conservation Rules 1997 in Banglad
+  28 | cls=complex | Graph RAG  | classify=0.681s | retrieve=0.028s | llm=1.91s | total=1.94s | q=29. How does UNEP's engagement with indigenous peoples, free prio
+  29 | cls=simple  | Simple RAG | classify=0.707s | retrieve=0.733s | llm=1.72s | total=2.46s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | cls=complex | Graph RAG  | classify=3.551s | retrieve=0.027s | llm=1.85s | total=1.88s | q=31. How do brick kiln regulation, technology modernization requir
+  31 | cls=simple  | Simple RAG | classify=1.037s | retrieve=0.409s | llm=1.64s | total=2.05s | q=32. What are the key objectives of the National Water Policy of B
+  32 | cls=complex | Graph RAG  | classify=0.706s | retrieve=0.023s | llm=3.96s | total=3.99s | q=33. How do poverty, rural dependence on natural resources, and en
+  33 | cls=simple  | Simple RAG | classify=0.923s | retrieve=0.421s | llm=1.85s | total=2.27s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | cls=complex | Graph RAG  | classify=0.811s | retrieve=0.028s | llm=2.43s | total=2.46s | q=35. How do the overlapping mandates of multiple government minist
+  35 | cls=simple  | Simple RAG | classify=0.616s | retrieve=0.930s | llm=1.66s | total=2.59s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | cls=complex | Graph RAG  | classify=0.769s | retrieve=0.024s | llm=2.96s | total=2.99s | q=37. How do enforcement challenges, vested interests, and inspecto
+  37 | cls=simple  | Simple RAG | classify=1.229s | retrieve=2.160s | llm=1.33s | total=3.49s | q=38. What are National Environmental Quality Standards (NEQS) in P
+  38 | cls=complex | Graph RAG  | classify=0.613s | retrieve=0.023s | llm=2.02s | total=2.04s | q=39. How do the UNEP Poverty-Environment Initiative programs in Gu
+  39 | cls=simple  | Simple RAG | classify=0.741s | retrieve=0.295s | llm=1.80s | total=2.10s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973? 
+  40 | cls=complex | Graph RAG  | classify=0.648s | retrieve=0.021s | llm=2.02s | total=2.04s | q=41. How do climate finance mechanisms, nationally determined cont
+  41 | cls=simple  | Simple RAG | classify=0.518s | retrieve=1.154s | llm=1.81s | total=2.96s | q=42. What is the Intergovernmental Platform on Biodiversity and Ec
+  42 | cls=complex | Graph RAG  | classify=0.608s | retrieve=0.024s | llm=2.16s | total=2.18s | q=43. How do water rights allocation, river basin management, and i
+  43 | cls=simple  | Simple RAG | classify=0.846s | retrieve=0.776s | llm=1.53s | total=2.31s | q=44. What is the role of the Ministry of Environment and Forests i
+  44 | cls=complex | Graph RAG  | classify=0.625s | retrieve=0.027s | llm=2.76s | total=2.79s | q=45. How do regulatory frameworks for medical waste management, di
+  45 | cls=complex | Graph RAG  | classify=0.884s | retrieve=57.018s | llm=2.09s | total=59.10s | q=46. What is the UN-REDD Programme and what does it do?        
+  46 | cls=complex | Graph RAG  | classify=1.827s | retrieve=0.026s | llm=2.24s | total=2.27s | q=47. How do short-lived climate pollutants such as black carbon, m
+  47 | cls=simple  | Simple RAG | classify=1.002s | retrieve=1.053s | llm=2.23s | total=3.28s | q=48. What is the Bangladesh Climate Change Strategy and Action Pla
+  48 | cls=complex | Graph RAG  | classify=0.710s | retrieve=0.025s | llm=1.92s | total=1.94s | q=49. How do the structural weaknesses of the Bangladesh Environmen
+  49 | cls=simple  | Simple RAG | classify=0.624s | retrieve=0.764s | llm=1.24s | total=2.00s | q=50. What is the Lifeweb Project implemented by UNEP in Central Af
+
+====================================================
+  RUN 4: LLM-CLASSIFIED ROUTING (gpt-4o-mini)
+====================================================
+  Queries                : 49
+    -> Classified simple : 23  (46.9%)
+    -> Classified complex: 26  (53.1%)
+  --- Retrieve + LLM (no classifier, comparable to Runs 1-3) ---
+  Total time     : 241.81s
+  Avg total      : 4.93s  (±11.89s std dev)
+  p50 total      : 2.36s
+  p95 total      : 3.99s
+  Avg retrieve   : 2.811s
+  Avg LLM        : 2.12s
+  --- Classifier overhead ---
+  Total classify : 43.21s
+  Avg classify   : 0.882s
+  --- Full pipeline (classify + retrieve + LLM) ---
+  Avg total+cls  : 5.82s  (±11.88s std dev)
+  p50 total+cls  : 3.27s
+  p95 total+cls  : 5.43s
+====================================================
+
+====================================================
+  RETRIEVAL TIME COMPARISON (avg, all runs)
+====================================================
+  Run 1  Simple RAG  avg retrieve : 0.658s
+  Run 2  Graph RAG   avg retrieve : 6.436s
+  Graph overhead vs Simple        : +5.778s  (+878.1%)
+  Run 4  Classified avg retrieve  : 2.811s
+  Run 4  Avg classifier cost      : 0.882s
+====================================================
+
+====================================================
+  TOTAL TIME COMPARISON (retrieve + LLM, classifier excluded)
+====================================================
+  Run 1  Simple RAG  avg=3.24s  p95=5.95s  std=±1.51s
+  Run 2  Graph RAG   avg=8.66s  p95=45.57s  std=±20.98s
+  Run 3  Fixed mix   avg=22.02s  p95=76.46s  std=±92.31s
+  Run 4  Classified  avg=4.93s  p95=3.99s  std=±11.89s
+  Run 4  Full pipeln avg=5.82s  p95=5.43s  (incl. classify)
+====================================================
+
+====================================================
+  RUN 4 CLASSIFICATION BREAKDOWN
+====================================================
+  Total queries         : 49
+  -> Routed Simple RAG  : 23  (46.9%)
+  -> Routed Graph RAG   : 26  (53.1%)
+====================================================
+(.venv) PS C:\Users\muham\OneDrive\Desktop\Research-Projects\project1>
+
+
+
+
+
+
+Test no 2
+
+
+
+PS C:\Users\muham\OneDrive\Desktop\Research-Projects\project1> & c:\Users\muham\OneDrive\Desktop\Research-Projects\project1\.venv\Scripts\Activate.ps1
+(.venv) PS C:\Users\muham\OneDrive\Desktop\Research-Projects\project1> python .\fixed_routing_runner.py                   
+
+[Warmup] Running one silent query through each approach...
+[Warmup] Done.
+
+
+####################################################
+RUN 1: ALL QUERIES -> SIMPLE RAG
+####################################################
+
+  01 | Simple RAG | retrieve=0.578s | llm=2.74s | total=3.31s | q=1. How do environmental governance frameworks, institutional capacity, and enfor
+  02 | Simple RAG | retrieve=0.412s | llm=1.37s | total=1.78s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | Simple RAG | retrieve=1.205s | llm=2.55s | total=3.76s | q=3. How do regulatory gaps, overlapping mandates, and weak institutional coordina
+  04 | Simple RAG | retrieve=0.373s | llm=1.99s | total=2.37s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | Simple RAG | retrieve=2.764s | llm=1.83s | total=4.60s | q=5. How do stakeholder participation, civil society engagement, and multi-stakeho
+  06 | Simple RAG | retrieve=0.313s | llm=1.53s | total=1.84s | q=6. What is the role of UNEP in environmental protection?
+  07 | Simple RAG | retrieve=0.418s | llm=2.63s | total=3.05s | q=7. How do climate change vulnerabilities, geographic exposure, and socioeconomic
+  08 | Simple RAG | retrieve=0.348s | llm=1.31s | total=1.65s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | Simple RAG | retrieve=0.426s | llm=2.04s | total=2.46s | q=9. How do pollution control laws, monitoring systems, and enforcement agencies w
+  10 | Simple RAG | retrieve=0.822s | llm=1.55s | total=2.37s | q=10. What are the main environmental issues in Bangladesh?
+  11 | Simple RAG | retrieve=0.395s | llm=3.28s | total=3.67s | q=11. How do legal frameworks governing wildlife conservation, biodiversity protec
+  12 | Simple RAG | retrieve=0.413s | llm=4.09s | total=4.50s | q=12. What is the function of environmental courts in Bangladesh?
+  13 | Simple RAG | retrieve=1.028s | llm=1.85s | total=2.88s | q=14. What are the key provisions of the Bangladesh Wildlife Conservation and Secu
+  14 | Simple RAG | retrieve=0.314s | llm=2.55s | total=2.87s | q=15. How do international environmental conventions, multilateral agreements, and
+  15 | Simple RAG | retrieve=3.990s | llm=1.74s | total=5.73s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | Simple RAG | retrieve=0.309s | llm=3.12s | total=3.43s | q=17. How do institutional power imbalances, transparency deficits, and accountabi
+  17 | Simple RAG | retrieve=0.464s | llm=1.65s | total=2.11s | q=18. What are Ecologically Critical Areas (ECAs) under the Bangladesh Environment
+  18 | Simple RAG | retrieve=0.501s | llm=2.55s | total=3.05s | q=19. How do economic development pressures, rapid industrialization, and urbaniza
+  19 | Simple RAG | retrieve=0.313s | llm=1.47s | total=1.79s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | Simple RAG | retrieve=0.262s | llm=2.86s | total=3.12s | q=21. How do the Environment Court Act 2010's jurisdictional limitations, procedur
+  21 | Simple RAG | retrieve=1.346s | llm=1.42s | total=2.77s | q=22. What is the role of the Department of Environment (DoE) in Bangladesh?
+  22 | Simple RAG | retrieve=0.822s | llm=2.27s | total=3.10s | q=23. How do community protocols, traditional knowledge systems, and indigenous la
+  23 | Simple RAG | retrieve=0.455s | llm=1.68s | total=2.14s | q=24. What is the Medical Waste Management and Processing Rules 2008?
+  24 | Simple RAG | retrieve=0.494s | llm=3.26s | total=3.75s | q=25. How do ozone layer protection regulations, international phase-out schedules
+  25 | Simple RAG | retrieve=0.642s | llm=1.85s | total=2.49s | q=26. What are the main goals of the National Environmental Management Action Plan
+  26 | Simple RAG | retrieve=0.501s | llm=2.62s | total=3.12s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from genetically mo
+  27 | Simple RAG | retrieve=1.178s | llm=1.85s | total=3.03s | q=28. What are the Environmental Conservation Rules 1997 in Bangladesh?
+  28 | Simple RAG | retrieve=0.542s | llm=2.89s | total=3.43s | q=29. How does UNEP's engagement with indigenous peoples, free prior and informed
+  29 | Simple RAG | retrieve=0.413s | llm=1.99s | total=2.40s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | Simple RAG | retrieve=0.443s | llm=2.38s | total=2.83s | q=31. How do brick kiln regulation, technology modernization requirements, and emi
+  31 | Simple RAG | retrieve=0.477s | llm=1.32s | total=1.80s | q=32. What are the key objectives of the National Water Policy of Bangladesh 1998?
+  32 | Simple RAG | retrieve=0.425s | llm=3.11s | total=3.54s | q=33. How do poverty, rural dependence on natural resources, and environmental deg
+  33 | Simple RAG | retrieve=0.447s | llm=1.44s | total=1.89s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | Simple RAG | retrieve=0.562s | llm=2.80s | total=3.37s | q=35. How do the overlapping mandates of multiple government ministries, sectoral
+  35 | Simple RAG | retrieve=0.493s | llm=1.24s | total=1.73s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | Simple RAG | retrieve=0.429s | llm=1.70s | total=2.13s | q=37. How do enforcement challenges, vested interests, and inspector manipulation
+  37 | Simple RAG | retrieve=0.420s | llm=1.67s | total=2.09s | q=38. What are National Environmental Quality Standards (NEQS) in Pakistan?
+  38 | Simple RAG | retrieve=0.489s | llm=1.89s | total=2.37s | q=39. How do the UNEP Poverty-Environment Initiative programs in Guatemala and Taj
+  39 | Simple RAG | retrieve=0.393s | llm=1.66s | total=2.06s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | Simple RAG | retrieve=0.483s | llm=3.63s | total=4.12s | q=41. How do climate finance mechanisms, nationally determined contributions, and
+  41 | Simple RAG | retrieve=0.418s | llm=2.41s | total=2.83s | q=42. What is the Intergovernmental Platform on Biodiversity and Ecosystem Service
+  42 | Simple RAG | retrieve=0.414s | llm=1.92s | total=2.33s | q=43. How do water rights allocation, river basin management, and inter-sectoral c
+  43 | Simple RAG | retrieve=0.533s | llm=1.63s | total=2.16s | q=44. What is the role of the Ministry of Environment and Forests in Bangladesh?
+  44 | Simple RAG | retrieve=0.557s | llm=2.31s | total=2.87s | q=45. How do regulatory frameworks for medical waste management, divisional author
+  45 | Simple RAG | retrieve=0.434s | llm=1.49s | total=1.92s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | Simple RAG | retrieve=0.422s | llm=2.05s | total=2.47s | q=47. How do short-lived climate pollutants such as black carbon, methane, and HFC
+  47 | Simple RAG | retrieve=0.446s | llm=1.38s | total=1.83s | q=48. What is the Bangladesh Climate Change Strategy and Action Plan (BCCSAP)?
+  48 | Simple RAG | retrieve=0.476s | llm=2.53s | total=3.01s | q=49. How do the structural weaknesses of the Bangladesh Environment Court Act 201
+  49 | Simple RAG | retrieve=0.406s | llm=1.67s | total=2.07s | q=50. What is the Lifeweb Project implemented by UNEP in Central Africa?
+
+====================================================
+  RUN 1: ALL SIMPLE RAG
+====================================================
+  Queries        : 49
+  Total time     : 135.99s
+  Avg total      : 2.78s  (±0.85s std dev)
+  p50 total      : 2.77s
+  p95 total      : 4.12s
+  Avg retrieve   : 0.637s
+  Avg LLM        : 2.14s
+====================================================
+
+####################################################
+RUN 2: ALL QUERIES -> GRAPH RAG
+####################################################
+
+  01 | Graph RAG  | retrieve=0.054s | llm=2.26s | total=2.32s | q=1. How do environmental governance frameworks, institutional capacity, and enfor
+  02 | Graph RAG  | retrieve=0.018s | llm=1.37s | total=1.39s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | Graph RAG  | retrieve=0.037s | llm=2.22s | total=2.25s | q=3. How do regulatory gaps, overlapping mandates, and weak institutional coordina
+  04 | Graph RAG  | retrieve=0.016s | llm=1.65s | total=1.66s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | Graph RAG  | retrieve=0.027s | llm=1.77s | total=1.80s | q=5. How do stakeholder participation, civil society engagement, and multi-stakeho
+  06 | Graph RAG  | retrieve=0.015s | llm=1.50s | total=1.51s | q=6. What is the role of UNEP in environmental protection?
+  07 | Graph RAG  | retrieve=0.027s | llm=2.17s | total=2.20s | q=7. How do climate change vulnerabilities, geographic exposure, and socioeconomic
+  08 | Graph RAG  | retrieve=0.015s | llm=1.39s | total=1.40s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | Graph RAG  | retrieve=95.895s | llm=2.73s | total=98.63s | q=9. How do pollution control laws, monitoring systems, and enforcement agencies w
+  10 | Graph RAG  | retrieve=0.018s | llm=1.57s | total=1.58s | q=10. What are the main environmental issues in Bangladesh?
+  11 | Graph RAG  | retrieve=0.027s | llm=2.64s | total=2.66s | q=11. How do legal frameworks governing wildlife conservation, biodiversity protec
+  12 | Graph RAG  | retrieve=0.018s | llm=1.82s | total=1.84s | q=12. What is the function of environmental courts in Bangladesh?
+  13 | Graph RAG  | retrieve=113.363s | llm=2.35s | total=115.71s | q=14. What are the key provisions of the Bangladesh Wildlife Conservation and Secu
+  14 | Graph RAG  | retrieve=0.035s | llm=2.21s | total=2.25s | q=15. How do international environmental conventions, multilateral agreements, and
+  15 | Graph RAG  | retrieve=0.021s | llm=2.05s | total=2.07s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | Graph RAG  | retrieve=0.030s | llm=3.19s | total=3.22s | q=17. How do institutional power imbalances, transparency deficits, and accountabi
+  17 | Graph RAG  | retrieve=0.022s | llm=1.64s | total=1.66s | q=18. What are Ecologically Critical Areas (ECAs) under the Bangladesh Environment
+  18 | Graph RAG  | retrieve=0.034s | llm=2.25s | total=2.28s | q=19. How do economic development pressures, rapid industrialization, and urbaniza
+  19 | Graph RAG  | retrieve=0.022s | llm=1.53s | total=1.55s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | Graph RAG  | retrieve=0.033s | llm=2.27s | total=2.30s | q=21. How do the Environment Court Act 2010's jurisdictional limitations, procedur
+  21 | Graph RAG  | retrieve=0.021s | llm=1.55s | total=1.57s | q=22. What is the role of the Department of Environment (DoE) in Bangladesh?
+  22 | Graph RAG  | retrieve=0.024s | llm=5.09s | total=5.11s | q=23. How do community protocols, traditional knowledge systems, and indigenous la
+  23 | Graph RAG  | retrieve=51.473s | llm=1.96s | total=53.43s | q=24. What is the Medical Waste Management and Processing Rules 2008?
+  24 | Graph RAG  | retrieve=0.027s | llm=2.75s | total=2.78s | q=25. How do ozone layer protection regulations, international phase-out schedules
+  25 | Graph RAG  | retrieve=0.017s | llm=1.59s | total=1.61s | q=26. What are the main goals of the National Environmental Management Action Plan
+  26 | Graph RAG  | retrieve=0.023s | llm=2.61s | total=2.63s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from genetically mo
+  27 | Graph RAG  | retrieve=0.014s | llm=1.78s | total=1.79s | q=28. What are the Environmental Conservation Rules 1997 in Bangladesh?
+  28 | Graph RAG  | retrieve=0.026s | llm=1.91s | total=1.93s | q=29. How does UNEP's engagement with indigenous peoples, free prior and informed
+  29 | Graph RAG  | retrieve=0.013s | llm=1.53s | total=1.54s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | Graph RAG  | retrieve=0.025s | llm=2.21s | total=2.24s | q=31. How do brick kiln regulation, technology modernization requirements, and emi
+  31 | Graph RAG  | retrieve=0.018s | llm=2.93s | total=2.95s | q=32. What are the key objectives of the National Water Policy of Bangladesh 1998?
+  32 | Graph RAG  | retrieve=0.025s | llm=4.50s | total=4.52s | q=33. How do poverty, rural dependence on natural resources, and environmental deg
+  33 | Graph RAG  | retrieve=0.012s | llm=1.13s | total=1.14s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | Graph RAG  | retrieve=0.027s | llm=2.27s | total=2.30s | q=35. How do the overlapping mandates of multiple government ministries, sectoral
+  35 | Graph RAG  | retrieve=0.014s | llm=1.43s | total=1.44s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | Graph RAG  | retrieve=0.029s | llm=2.08s | total=2.11s | q=37. How do enforcement challenges, vested interests, and inspector manipulation
+  37 | Graph RAG  | retrieve=0.015s | llm=1.97s | total=1.98s | q=38. What are National Environmental Quality Standards (NEQS) in Pakistan?
+  38 | Graph RAG  | retrieve=0.024s | llm=2.32s | total=2.34s | q=39. How do the UNEP Poverty-Environment Initiative programs in Guatemala and Taj
+  39 | Graph RAG  | retrieve=59.174s | llm=1.53s | total=60.71s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | Graph RAG  | retrieve=0.023s | llm=2.36s | total=2.38s | q=41. How do climate finance mechanisms, nationally determined contributions, and
+  41 | Graph RAG  | retrieve=0.016s | llm=2.29s | total=2.30s | q=42. What is the Intergovernmental Platform on Biodiversity and Ecosystem Service
+  42 | Graph RAG  | retrieve=0.022s | llm=2.27s | total=2.29s | q=43. How do water rights allocation, river basin management, and inter-sectoral c
+  43 | Graph RAG  | retrieve=0.018s | llm=1.60s | total=1.62s | q=44. What is the role of the Ministry of Environment and Forests in Bangladesh?
+  44 | Graph RAG  | retrieve=0.028s | llm=2.47s | total=2.50s | q=45. How do regulatory frameworks for medical waste management, divisional author
+  45 | Graph RAG  | retrieve=128.158s | llm=2.01s | total=130.17s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | Graph RAG  | retrieve=0.030s | llm=2.50s | total=2.53s | q=47. How do short-lived climate pollutants such as black carbon, methane, and HFC
+  47 | Graph RAG  | retrieve=0.015s | llm=2.18s | total=2.19s | q=48. What is the Bangladesh Climate Change Strategy and Action Plan (BCCSAP)?
+  48 | Graph RAG  | retrieve=0.028s | llm=2.61s | total=2.64s | q=49. How do the structural weaknesses of the Bangladesh Environment Court Act 201
+  49 | Graph RAG  | retrieve=0.016s | llm=1.48s | total=1.49s | q=50. What is the Lifeweb Project implemented by UNEP in Central Africa?
+
+====================================================
+  RUN 2: ALL GRAPH RAG
+====================================================
+  Queries        : 49
+  Total time     : 554.51s
+  Avg total      : 11.32s  (±29.07s std dev)
+  p50 total      : 2.25s
+  p95 total      : 60.71s
+  Avg retrieve   : 9.165s
+  Avg LLM        : 2.15s
+====================================================
+
+####################################################
+RUN 3: FIXED MIXED ROUTING (odd=Graph RAG, even=Simple RAG)
+####################################################
+
+  01 | Graph RAG  | retrieve=0.020s | llm=3.26s | total=3.28s | q=1. How do environmental governance frameworks, institutional capacity, and enfor
+  02 | Simple RAG | retrieve=0.620s | llm=2.10s | total=2.72s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | Graph RAG  | retrieve=0.019s | llm=2.95s | total=2.97s | q=3. How do regulatory gaps, overlapping mandates, and weak institutional coordina
+  04 | Simple RAG | retrieve=0.604s | llm=1.68s | total=2.29s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | Graph RAG  | retrieve=0.018s | llm=2.44s | total=2.46s | q=5. How do stakeholder participation, civil society engagement, and multi-stakeho
+  06 | Simple RAG | retrieve=0.252s | llm=2.06s | total=2.31s | q=6. What is the role of UNEP in environmental protection?
+  07 | Graph RAG  | retrieve=0.022s | llm=2.49s | total=2.51s | q=7. How do climate change vulnerabilities, geographic exposure, and socioeconomic
+  08 | Simple RAG | retrieve=0.269s | llm=1.70s | total=1.97s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | Graph RAG  | retrieve=64.353s | llm=2.01s | total=66.37s | q=9. How do pollution control laws, monitoring systems, and enforcement agencies w
+  10 | Simple RAG | retrieve=0.369s | llm=1.50s | total=1.87s | q=10. What are the main environmental issues in Bangladesh?
+  11 | Graph RAG  | retrieve=0.021s | llm=2.21s | total=2.23s | q=11. How do legal frameworks governing wildlife conservation, biodiversity protec
+  12 | Simple RAG | retrieve=0.270s | llm=1.95s | total=2.22s | q=12. What is the function of environmental courts in Bangladesh?
+  13 | Graph RAG  | retrieve=73.391s | llm=1.98s | total=75.37s | q=14. What are the key provisions of the Bangladesh Wildlife Conservation and Secu
+  14 | Simple RAG | retrieve=0.576s | llm=2.70s | total=3.28s | q=15. How do international environmental conventions, multilateral agreements, and
+  15 | Graph RAG  | retrieve=0.015s | llm=1.89s | total=1.91s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | Simple RAG | retrieve=0.275s | llm=2.16s | total=2.43s | q=17. How do institutional power imbalances, transparency deficits, and accountabi
+  17 | Graph RAG  | retrieve=0.016s | llm=2.01s | total=2.03s | q=18. What are Ecologically Critical Areas (ECAs) under the Bangladesh Environment
+  18 | Simple RAG | retrieve=0.273s | llm=2.17s | total=2.44s | q=19. How do economic development pressures, rapid industrialization, and urbaniza
+  19 | Graph RAG  | retrieve=0.016s | llm=1.70s | total=1.72s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | Simple RAG | retrieve=0.273s | llm=2.87s | total=3.14s | q=21. How do the Environment Court Act 2010's jurisdictional limitations, procedur
+  21 | Graph RAG  | retrieve=0.018s | llm=1.75s | total=1.77s | q=22. What is the role of the Department of Environment (DoE) in Bangladesh?
+  22 | Simple RAG | retrieve=0.258s | llm=2.14s | total=2.40s | q=23. How do community protocols, traditional knowledge systems, and indigenous la
+  23 | Graph RAG  | retrieve=78.910s | llm=2.10s | total=81.01s | q=24. What is the Medical Waste Management and Processing Rules 2008?
+  24 | Simple RAG | retrieve=0.358s | llm=2.20s | total=2.56s | q=25. How do ozone layer protection regulations, international phase-out schedules
+  25 | Graph RAG  | retrieve=0.016s | llm=1.61s | total=1.63s | q=26. What are the main goals of the National Environmental Management Action Plan
+  26 | Simple RAG | retrieve=0.277s | llm=1.99s | total=2.27s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from genetically mo
+  27 | Graph RAG  | retrieve=0.015s | llm=1.69s | total=1.71s | q=28. What are the Environmental Conservation Rules 1997 in Bangladesh?
+  28 | Simple RAG | retrieve=0.282s | llm=1.96s | total=2.25s | q=29. How does UNEP's engagement with indigenous peoples, free prior and informed
+  29 | Graph RAG  | retrieve=0.013s | llm=1.68s | total=1.70s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | Simple RAG | retrieve=0.324s | llm=2.81s | total=3.13s | q=31. How do brick kiln regulation, technology modernization requirements, and emi
+  31 | Graph RAG  | retrieve=0.016s | llm=1.90s | total=1.91s | q=32. What are the key objectives of the National Water Policy of Bangladesh 1998?
+  32 | Simple RAG | retrieve=0.272s | llm=3.02s | total=3.29s | q=33. How do poverty, rural dependence on natural resources, and environmental deg
+  33 | Graph RAG  | retrieve=0.012s | llm=1.80s | total=1.81s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | Simple RAG | retrieve=0.272s | llm=2.83s | total=3.10s | q=35. How do the overlapping mandates of multiple government ministries, sectoral
+  35 | Graph RAG  | retrieve=0.014s | llm=1.71s | total=1.72s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | Simple RAG | retrieve=0.270s | llm=2.31s | total=2.58s | q=37. How do enforcement challenges, vested interests, and inspector manipulation
+  37 | Graph RAG  | retrieve=0.015s | llm=1.47s | total=1.49s | q=38. What are National Environmental Quality Standards (NEQS) in Pakistan?
+  38 | Simple RAG | retrieve=0.263s | llm=2.96s | total=3.23s | q=39. How do the UNEP Poverty-Environment Initiative programs in Guatemala and Taj
+  39 | Graph RAG  | retrieve=59.784s | llm=2.14s | total=61.93s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | Simple RAG | retrieve=0.521s | llm=2.82s | total=3.34s | q=41. How do climate finance mechanisms, nationally determined contributions, and
+  41 | Graph RAG  | retrieve=0.016s | llm=1.97s | total=1.98s | q=42. What is the Intergovernmental Platform on Biodiversity and Ecosystem Service
+  42 | Simple RAG | retrieve=0.247s | llm=2.41s | total=2.66s | q=43. How do water rights allocation, river basin management, and inter-sectoral c
+  43 | Graph RAG  | retrieve=0.021s | llm=1.86s | total=1.88s | q=44. What is the role of the Ministry of Environment and Forests in Bangladesh?
+  44 | Simple RAG | retrieve=0.323s | llm=1.78s | total=2.11s | q=45. How do regulatory frameworks for medical waste management, divisional author
+  45 | Graph RAG  | retrieve=41.768s | llm=2.63s | total=44.40s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | Simple RAG | retrieve=0.737s | llm=1.99s | total=2.73s | q=47. How do short-lived climate pollutants such as black carbon, methane, and HFC
+  47 | Graph RAG  | retrieve=0.017s | llm=1.65s | total=1.66s | q=48. What is the Bangladesh Climate Change Strategy and Action Plan (BCCSAP)?
+  48 | Simple RAG | retrieve=0.278s | llm=2.38s | total=2.66s | q=49. How do the structural weaknesses of the Bangladesh Environment Court Act 201
+  49 | Graph RAG  | retrieve=0.017s | llm=2.54s | total=2.56s | q=50. What is the Lifeweb Project implemented by UNEP in Central Africa?
+
+====================================================
+  RUN 3: FIXED MIXED (odd=Graph RAG, even=Simple RAG)
+====================================================
+  Queries        : 49
+  Total time     : 432.96s
+  Avg total      : 8.84s  (±19.84s std dev)
+  p50 total      : 2.43s
+  p95 total      : 61.93s
+  Avg retrieve   : 6.674s
+  Avg LLM        : 2.16s
+====================================================
+
+####################################################
+RUN 4: LLM-CLASSIFIED ROUTING (gpt-4o-mini)
+  simple  -> Simple RAG
+  complex -> Graph RAG
+####################################################
+
+  01 | cls=complex | Graph RAG  | classify=0.867s | retrieve=0.024s | llm=2.32s | total=2.34s | q=1. How do environmental governance frameworks, institutional capa
+  02 | cls=simple  | Simple RAG | classify=0.616s | retrieve=0.320s | llm=2.51s | total=2.83s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | cls=complex | Graph RAG  | classify=0.666s | retrieve=0.022s | llm=2.38s | total=2.40s | q=3. How do regulatory gaps, overlapping mandates, and weak institu
+  04 | cls=simple  | Simple RAG | classify=0.637s | retrieve=0.364s | llm=1.88s | total=2.25s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | cls=complex | Graph RAG  | classify=1.090s | retrieve=0.018s | llm=3.33s | total=3.35s | q=5. How do stakeholder participation, civil society engagement, an
+  06 | cls=simple  | Simple RAG | classify=0.618s | retrieve=0.338s | llm=1.38s | total=1.72s | q=6. What is the role of UNEP in environmental protection?
+  07 | cls=complex | Graph RAG  | classify=0.622s | retrieve=0.020s | llm=2.63s | total=2.65s | q=7. How do climate change vulnerabilities, geographic exposure, an
+  08 | cls=simple  | Simple RAG | classify=0.597s | retrieve=0.319s | llm=1.63s | total=1.95s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | cls=complex | Graph RAG  | classify=0.655s | retrieve=89.658s | llm=2.40s | total=92.06s | q=9. How do pollution control laws, monitoring systems, and enforce
+  10 | cls=complex | Graph RAG  | classify=1.380s | retrieve=0.016s | llm=1.57s | total=1.59s | q=10. What are the main environmental issues in Bangladesh?
+  11 | cls=complex | Graph RAG  | classify=0.580s | retrieve=0.020s | llm=2.10s | total=2.12s | q=11. How do legal frameworks governing wildlife conservation, biod
+  12 | cls=simple  | Simple RAG | classify=0.589s | retrieve=0.341s | llm=1.47s | total=1.82s | q=12. What is the function of environmental courts in Bangladesh?
+  13 | cls=simple  | Simple RAG | classify=0.668s | retrieve=0.294s | llm=1.32s | total=1.61s | q=14. What are the key provisions of the Bangladesh Wildlife Conser
+  14 | cls=complex | Graph RAG  | classify=0.697s | retrieve=0.018s | llm=3.01s | total=3.02s | q=15. How do international environmental conventions, multilateral
+  15 | cls=simple  | Simple RAG | classify=0.566s | retrieve=0.334s | llm=1.23s | total=1.57s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | cls=complex | Graph RAG  | classify=0.696s | retrieve=0.023s | llm=2.86s | total=2.89s | q=17. How do institutional power imbalances, transparency deficits,
+  17 | cls=simple  | Simple RAG | classify=0.661s | retrieve=0.335s | llm=1.45s | total=1.78s | q=18. What are Ecologically Critical Areas (ECAs) under the Banglad
+  18 | cls=complex | Graph RAG  | classify=0.570s | retrieve=0.020s | llm=3.00s | total=3.01s | q=19. How do economic development pressures, rapid industrializatio
+  19 | cls=simple  | Simple RAG | classify=0.668s | retrieve=0.374s | llm=1.85s | total=2.23s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | cls=complex | Graph RAG  | classify=0.623s | retrieve=0.019s | llm=3.32s | total=3.34s | q=21. How do the Environment Court Act 2010's jurisdictional limita
+  21 | cls=simple  | Simple RAG | classify=0.767s | retrieve=0.332s | llm=1.72s | total=2.06s | q=22. What is the role of the Department of Environment (DoE) in Ba
+  22 | cls=complex | Graph RAG  | classify=0.619s | retrieve=0.018s | llm=2.21s | total=2.23s | q=23. How do community protocols, traditional knowledge systems, an
+  23 | cls=simple  | Simple RAG | classify=0.658s | retrieve=0.318s | llm=2.17s | total=2.49s | q=24. What is the Medical Waste Management and Processing Rules 200
+  24 | cls=complex | Graph RAG  | classify=0.628s | retrieve=0.021s | llm=3.73s | total=3.75s | q=25. How do ozone layer protection regulations, international phas
+  25 | cls=simple  | Simple RAG | classify=0.691s | retrieve=0.720s | llm=1.87s | total=2.59s | q=26. What are the main goals of the National Environmental Managem
+  26 | cls=complex | Graph RAG  | classify=0.908s | retrieve=0.017s | llm=2.73s | total=2.75s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from
+  27 | cls=simple  | Simple RAG | classify=0.526s | retrieve=0.336s | llm=1.95s | total=2.28s | q=28. What are the Environmental Conservation Rules 1997 in Banglad
+  28 | cls=complex | Graph RAG  | classify=0.568s | retrieve=0.021s | llm=2.32s | total=2.34s | q=29. How does UNEP's engagement with indigenous peoples, free prio
+  29 | cls=simple  | Simple RAG | classify=0.699s | retrieve=0.566s | llm=1.68s | total=2.25s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | cls=complex | Graph RAG  | classify=0.571s | retrieve=0.020s | llm=2.13s | total=2.15s | q=31. How do brick kiln regulation, technology modernization requir
+  31 | cls=simple  | Simple RAG | classify=1.366s | retrieve=1.599s | llm=1.29s | total=2.89s | q=32. What are the key objectives of the National Water Policy of B
+  32 | cls=complex | Graph RAG  | classify=0.898s | retrieve=0.019s | llm=2.55s | total=2.57s | q=33. How do poverty, rural dependence on natural resources, and en
+  33 | cls=simple  | Simple RAG | classify=0.622s | retrieve=0.615s | llm=1.64s | total=2.25s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | cls=complex | Graph RAG  | classify=0.667s | retrieve=0.021s | llm=2.19s | total=2.21s | q=35. How do the overlapping mandates of multiple government minist
+  35 | cls=simple  | Simple RAG | classify=0.898s | retrieve=1.116s | llm=3.60s | total=4.71s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | cls=complex | Graph RAG  | classify=0.563s | retrieve=0.020s | llm=2.29s | total=2.31s | q=37. How do enforcement challenges, vested interests, and inspecto
+  37 | cls=simple  | Simple RAG | classify=0.584s | retrieve=0.527s | llm=1.59s | total=2.12s | q=38. What are National Environmental Quality Standards (NEQS) in P
+  38 | cls=complex | Graph RAG  | classify=0.657s | retrieve=0.020s | llm=2.23s | total=2.25s | q=39. How do the UNEP Poverty-Environment Initiative programs in Gu
+  39 | cls=simple  | Simple RAG | classify=0.582s | retrieve=0.559s | llm=1.73s | total=2.29s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | cls=complex | Graph RAG  | classify=2.209s | retrieve=0.018s | llm=2.42s | total=2.44s | q=41. How do climate finance mechanisms, nationally determined cont
+  41 | cls=simple  | Simple RAG | classify=0.592s | retrieve=0.654s | llm=1.78s | total=2.43s | q=42. What is the Intergovernmental Platform on Biodiversity and Ec
+  42 | cls=complex | Graph RAG  | classify=0.625s | retrieve=0.020s | llm=2.25s | total=2.27s | q=43. How do water rights allocation, river basin management, and i
+  43 | cls=simple  | Simple RAG | classify=0.652s | retrieve=0.619s | llm=1.39s | total=2.01s | q=44. What is the role of the Ministry of Environment and Forests i
+  44 | cls=complex | Graph RAG  | classify=0.601s | retrieve=0.022s | llm=2.08s | total=2.10s | q=45. How do regulatory frameworks for medical waste management, di
+  45 | cls=complex | Graph RAG  | classify=0.678s | retrieve=49.040s | llm=2.14s | total=51.18s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | cls=complex | Graph RAG  | classify=1.029s | retrieve=0.023s | llm=2.35s | total=2.37s | q=47. How do short-lived climate pollutants such as black carbon, m
+  47 | cls=simple  | Simple RAG | classify=0.718s | retrieve=0.542s | llm=1.65s | total=2.19s | q=48. What is the Bangladesh Climate Change Strategy and Action Pla
+  48 | cls=complex | Graph RAG  | classify=0.620s | retrieve=0.021s | llm=2.21s | total=2.23s | q=49. How do the structural weaknesses of the Bangladesh Environmen
+  49 | cls=simple  | Simple RAG | classify=0.633s | retrieve=0.540s | llm=1.17s | total=1.71s | q=50. What is the Lifeweb Project implemented by UNEP in Central Af
+
+====================================================
+  RUN 4: LLM-CLASSIFIED ROUTING (gpt-4o-mini)
+====================================================
+  Queries                : 49
+    -> Classified simple : 23  (46.9%)
+    -> Classified complex: 26  (53.1%)
+  --- Retrieve + LLM (no classifier, comparable to Runs 1-3) ---
+  Total time     : 255.94s
+  Avg total      : 5.22s  (±14.47s std dev)
+  p50 total      : 2.28s
+  p95 total      : 3.75s
+  Avg retrieve   : 3.086s
+  Avg LLM        : 2.14s
+  --- Classifier overhead ---
+  Total classify : 35.89s
+  Avg classify   : 0.733s
+  --- Full pipeline (classify + retrieve + LLM) ---
+  Avg total+cls  : 5.96s  (±14.46s std dev)
+  p50 total+cls  : 2.91s
+  p95 total+cls  : 4.64s
+====================================================
+
+====================================================
+  RETRIEVAL TIME COMPARISON (avg, all runs)
+====================================================
+  Run 1  Simple RAG  avg retrieve : 0.637s
+  Run 2  Graph RAG   avg retrieve : 9.165s
+  Graph overhead vs Simple        : +8.528s  (+1338.9%)
+  Run 4  Classified avg retrieve  : 3.086s
+  Run 4  Avg classifier cost      : 0.733s
+====================================================
+
+====================================================
+  TOTAL TIME COMPARISON (retrieve + LLM, classifier excluded)
+====================================================
+  Run 1  Simple RAG  avg=2.78s  p95=4.12s  std=±0.85s
+  Run 2  Graph RAG   avg=11.32s  p95=60.71s  std=±29.07s
+  Run 3  Fixed mix   avg=8.84s  p95=61.93s  std=±19.84s
+  Run 4  Classified  avg=5.22s  p95=3.75s  std=±14.47s
+  Run 4  Full pipeln avg=5.96s  p95=4.64s  (incl. classify)
+====================================================
+
+====================================================
+  RUN 4 CLASSIFICATION BREAKDOWN
+====================================================
+  Total queries         : 49
+  -> Routed Simple RAG  : 23  (46.9%)
+  -> Routed Graph RAG   : 26  (53.1%)
+====================================================
+(.venv) PS C:\Users\muham\OneDrive\Desktop\Research-Projects\project1> 
+
+
+
+
+TEST no 3
+
+
+
+
+
+(.venv) PS C:\Users\muham\OneDrive\Desktop\Research-Projects\project1> python .\fixed_routing_runner.py                   
+
+[Warmup] Running one silent query through each approach...
+[Warmup] Done.
+
+
+####################################################
+RUN 1: ALL QUERIES -> SIMPLE RAG
+####################################################
+
+  01 | Simple RAG | retrieve=0.351s | llm=2.50s | total=2.85s | q=1. How do environmental governance frameworks, institutional capacity, and enfor
+  02 | Simple RAG | retrieve=0.281s | llm=1.91s | total=2.19s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | Simple RAG | retrieve=0.294s | llm=2.02s | total=2.31s | q=3. How do regulatory gaps, overlapping mandates, and weak institutional coordina
+  04 | Simple RAG | retrieve=0.265s | llm=1.42s | total=1.68s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | Simple RAG | retrieve=0.279s | llm=2.02s | total=2.30s | q=5. How do stakeholder participation, civil society engagement, and multi-stakeho
+  06 | Simple RAG | retrieve=0.267s | llm=1.57s | total=1.83s | q=6. What is the role of UNEP in environmental protection?
+  07 | Simple RAG | retrieve=0.322s | llm=2.05s | total=2.37s | q=7. How do climate change vulnerabilities, geographic exposure, and socioeconomic
+  08 | Simple RAG | retrieve=0.258s | llm=1.36s | total=1.62s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | Simple RAG | retrieve=0.282s | llm=2.33s | total=2.61s | q=9. How do pollution control laws, monitoring systems, and enforcement agencies w
+  10 | Simple RAG | retrieve=0.296s | llm=1.57s | total=1.86s | q=10. What are the main environmental issues in Bangladesh?
+  11 | Simple RAG | retrieve=0.272s | llm=2.35s | total=2.63s | q=11. How do legal frameworks governing wildlife conservation, biodiversity protec
+  12 | Simple RAG | retrieve=0.267s | llm=1.75s | total=2.01s | q=12. What is the function of environmental courts in Bangladesh?
+  13 | Simple RAG | retrieve=0.287s | llm=1.50s | total=1.79s | q=14. What are the key provisions of the Bangladesh Wildlife Conservation and Secu
+  14 | Simple RAG | retrieve=0.291s | llm=2.57s | total=2.86s | q=15. How do international environmental conventions, multilateral agreements, and
+  15 | Simple RAG | retrieve=0.265s | llm=1.91s | total=2.18s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | Simple RAG | retrieve=0.276s | llm=2.55s | total=2.83s | q=17. How do institutional power imbalances, transparency deficits, and accountabi
+  17 | Simple RAG | retrieve=0.273s | llm=2.17s | total=2.44s | q=18. What are Ecologically Critical Areas (ECAs) under the Bangladesh Environment
+  18 | Simple RAG | retrieve=0.266s | llm=3.80s | total=4.07s | q=19. How do economic development pressures, rapid industrialization, and urbaniza
+  19 | Simple RAG | retrieve=0.268s | llm=1.75s | total=2.01s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | Simple RAG | retrieve=0.283s | llm=2.81s | total=3.10s | q=21. How do the Environment Court Act 2010's jurisdictional limitations, procedur
+  21 | Simple RAG | retrieve=0.297s | llm=1.71s | total=2.00s | q=22. What is the role of the Department of Environment (DoE) in Bangladesh?
+  22 | Simple RAG | retrieve=0.278s | llm=2.32s | total=2.59s | q=23. How do community protocols, traditional knowledge systems, and indigenous la
+  23 | Simple RAG | retrieve=0.365s | llm=1.56s | total=1.93s | q=24. What is the Medical Waste Management and Processing Rules 2008?
+  24 | Simple RAG | retrieve=0.275s | llm=2.41s | total=2.68s | q=25. How do ozone layer protection regulations, international phase-out schedules
+  25 | Simple RAG | retrieve=0.267s | llm=2.31s | total=2.58s | q=26. What are the main goals of the National Environmental Management Action Plan
+  26 | Simple RAG | retrieve=0.289s | llm=1.81s | total=2.10s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from genetically mo
+  27 | Simple RAG | retrieve=0.326s | llm=1.61s | total=1.93s | q=28. What are the Environmental Conservation Rules 1997 in Bangladesh?
+  28 | Simple RAG | retrieve=0.281s | llm=2.11s | total=2.39s | q=29. How does UNEP's engagement with indigenous peoples, free prior and informed
+  29 | Simple RAG | retrieve=0.505s | llm=1.02s | total=1.52s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | Simple RAG | retrieve=0.256s | llm=1.88s | total=2.14s | q=31. How do brick kiln regulation, technology modernization requirements, and emi
+  31 | Simple RAG | retrieve=0.282s | llm=1.66s | total=1.95s | q=32. What are the key objectives of the National Water Policy of Bangladesh 1998?
+  32 | Simple RAG | retrieve=0.388s | llm=3.12s | total=3.51s | q=33. How do poverty, rural dependence on natural resources, and environmental deg
+  33 | Simple RAG | retrieve=0.269s | llm=3.59s | total=3.86s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | Simple RAG | retrieve=0.260s | llm=2.08s | total=2.34s | q=35. How do the overlapping mandates of multiple government ministries, sectoral
+  35 | Simple RAG | retrieve=0.270s | llm=1.32s | total=1.59s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | Simple RAG | retrieve=0.258s | llm=2.10s | total=2.35s | q=37. How do enforcement challenges, vested interests, and inspector manipulation
+  37 | Simple RAG | retrieve=0.271s | llm=1.78s | total=2.05s | q=38. What are National Environmental Quality Standards (NEQS) in Pakistan?
+  38 | Simple RAG | retrieve=0.289s | llm=2.05s | total=2.34s | q=39. How do the UNEP Poverty-Environment Initiative programs in Guatemala and Taj
+  39 | Simple RAG | retrieve=0.300s | llm=1.63s | total=1.93s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | Simple RAG | retrieve=0.283s | llm=3.43s | total=3.71s | q=41. How do climate finance mechanisms, nationally determined contributions, and
+  41 | Simple RAG | retrieve=0.281s | llm=1.89s | total=2.17s | q=42. What is the Intergovernmental Platform on Biodiversity and Ecosystem Service
+  42 | Simple RAG | retrieve=0.277s | llm=3.04s | total=3.32s | q=43. How do water rights allocation, river basin management, and inter-sectoral c
+  43 | Simple RAG | retrieve=0.278s | llm=1.35s | total=1.63s | q=44. What is the role of the Ministry of Environment and Forests in Bangladesh?
+  44 | Simple RAG | retrieve=0.288s | llm=2.52s | total=2.81s | q=45. How do regulatory frameworks for medical waste management, divisional author
+  45 | Simple RAG | retrieve=0.282s | llm=2.01s | total=2.29s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | Simple RAG | retrieve=0.293s | llm=2.64s | total=2.94s | q=47. How do short-lived climate pollutants such as black carbon, methane, and HFC
+  47 | Simple RAG | retrieve=0.288s | llm=1.73s | total=2.02s | q=48. What is the Bangladesh Climate Change Strategy and Action Plan (BCCSAP)?
+  48 | Simple RAG | retrieve=0.335s | llm=1.76s | total=2.09s | q=49. How do the structural weaknesses of the Bangladesh Environment Court Act 201
+  49 | Simple RAG | retrieve=0.264s | llm=1.90s | total=2.16s | q=50. What is the Lifeweb Project implemented by UNEP in Central Africa?
+
+====================================================
+  RUN 1: ALL SIMPLE RAG
+====================================================
+  Queries        : 49
+  Total time     : 116.51s
+  Avg total      : 2.38s  (±0.59s std dev)
+  p50 total      : 2.29s
+  p95 total      : 3.51s
+  Avg retrieve   : 0.291s
+  Avg LLM        : 2.09s
+====================================================
+
+####################################################
+RUN 2: ALL QUERIES -> GRAPH RAG
+####################################################
+
+  01 | Graph RAG  | retrieve=0.027s | llm=2.85s | total=2.88s | q=1. How do environmental governance frameworks, institutional capacity, and enfor
+  02 | Graph RAG  | retrieve=0.017s | llm=1.75s | total=1.77s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | Graph RAG  | retrieve=0.023s | llm=2.53s | total=2.56s | q=3. How do regulatory gaps, overlapping mandates, and weak institutional coordina
+  04 | Graph RAG  | retrieve=0.015s | llm=2.10s | total=2.11s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | Graph RAG  | retrieve=0.022s | llm=2.54s | total=2.56s | q=5. How do stakeholder participation, civil society engagement, and multi-stakeho
+  06 | Graph RAG  | retrieve=0.013s | llm=2.33s | total=2.35s | q=6. What is the role of UNEP in environmental protection?
+  07 | Graph RAG  | retrieve=0.028s | llm=2.67s | total=2.70s | q=7. How do climate change vulnerabilities, geographic exposure, and socioeconomic
+  08 | Graph RAG  | retrieve=0.012s | llm=1.62s | total=1.63s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | Graph RAG  | retrieve=46.727s | llm=2.61s | total=49.34s | q=9. How do pollution control laws, monitoring systems, and enforcement agencies w
+  10 | Graph RAG  | retrieve=0.019s | llm=1.37s | total=1.39s | q=10. What are the main environmental issues in Bangladesh?
+  11 | Graph RAG  | retrieve=0.027s | llm=2.42s | total=2.45s | q=11. How do legal frameworks governing wildlife conservation, biodiversity protec
+  12 | Graph RAG  | retrieve=0.016s | llm=1.55s | total=1.57s | q=12. What is the function of environmental courts in Bangladesh?
+  13 | Graph RAG  | retrieve=151.188s | llm=1.66s | total=152.84s | q=14. What are the key provisions of the Bangladesh Wildlife Conservation and Secu
+  14 | Graph RAG  | retrieve=0.024s | llm=2.00s | total=2.03s | q=15. How do international environmental conventions, multilateral agreements, and
+  15 | Graph RAG  | retrieve=0.014s | llm=1.39s | total=1.41s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | Graph RAG  | retrieve=0.024s | llm=2.54s | total=2.56s | q=17. How do institutional power imbalances, transparency deficits, and accountabi
+  17 | Graph RAG  | retrieve=0.016s | llm=1.60s | total=1.62s | q=18. What are Ecologically Critical Areas (ECAs) under the Bangladesh Environment
+  18 | Graph RAG  | retrieve=0.021s | llm=2.11s | total=2.13s | q=19. How do economic development pressures, rapid industrialization, and urbaniza
+  19 | Graph RAG  | retrieve=0.016s | llm=1.96s | total=1.98s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | Graph RAG  | retrieve=0.022s | llm=2.55s | total=2.58s | q=21. How do the Environment Court Act 2010's jurisdictional limitations, procedur
+  21 | Graph RAG  | retrieve=0.017s | llm=1.70s | total=1.72s | q=22. What is the role of the Department of Environment (DoE) in Bangladesh?
+  22 | Graph RAG  | retrieve=0.021s | llm=2.40s | total=2.42s | q=23. How do community protocols, traditional knowledge systems, and indigenous la
+  23 | Graph RAG  | retrieve=77.895s | llm=2.42s | total=80.32s | q=24. What is the Medical Waste Management and Processing Rules 2008?
+  24 | Graph RAG  | retrieve=0.026s | llm=3.29s | total=3.32s | q=25. How do ozone layer protection regulations, international phase-out schedules
+  25 | Graph RAG  | retrieve=0.016s | llm=2.16s | total=2.18s | q=26. What are the main goals of the National Environmental Management Action Plan
+  26 | Graph RAG  | retrieve=0.021s | llm=2.47s | total=2.49s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from genetically mo
+  27 | Graph RAG  | retrieve=0.015s | llm=2.01s | total=2.02s | q=28. What are the Environmental Conservation Rules 1997 in Bangladesh?
+  28 | Graph RAG  | retrieve=0.025s | llm=2.83s | total=2.86s | q=29. How does UNEP's engagement with indigenous peoples, free prior and informed
+  29 | Graph RAG  | retrieve=0.012s | llm=1.92s | total=1.93s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | Graph RAG  | retrieve=0.024s | llm=2.81s | total=2.84s | q=31. How do brick kiln regulation, technology modernization requirements, and emi
+  31 | Graph RAG  | retrieve=0.018s | llm=1.94s | total=1.96s | q=32. What are the key objectives of the National Water Policy of Bangladesh 1998?
+  32 | Graph RAG  | retrieve=0.022s | llm=4.75s | total=4.77s | q=33. How do poverty, rural dependence on natural resources, and environmental deg
+  33 | Graph RAG  | retrieve=0.012s | llm=1.85s | total=1.86s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | Graph RAG  | retrieve=0.025s | llm=3.05s | total=3.07s | q=35. How do the overlapping mandates of multiple government ministries, sectoral
+  35 | Graph RAG  | retrieve=0.013s | llm=2.18s | total=2.19s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | Graph RAG  | retrieve=0.022s | llm=2.84s | total=2.86s | q=37. How do enforcement challenges, vested interests, and inspector manipulation
+  37 | Graph RAG  | retrieve=0.014s | llm=2.18s | total=2.19s | q=38. What are National Environmental Quality Standards (NEQS) in Pakistan?
+  38 | Graph RAG  | retrieve=0.024s | llm=1.96s | total=1.98s | q=39. How do the UNEP Poverty-Environment Initiative programs in Guatemala and Taj
+  39 | Graph RAG  | retrieve=61.869s | llm=1.50s | total=63.37s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | Graph RAG  | retrieve=0.022s | llm=5.98s | total=6.00s | q=41. How do climate finance mechanisms, nationally determined contributions, and
+  41 | Graph RAG  | retrieve=0.014s | llm=2.51s | total=2.52s | q=42. What is the Intergovernmental Platform on Biodiversity and Ecosystem Service
+  42 | Graph RAG  | retrieve=0.021s | llm=3.29s | total=3.32s | q=43. How do water rights allocation, river basin management, and inter-sectoral c
+  43 | Graph RAG  | retrieve=0.017s | llm=1.64s | total=1.66s | q=44. What is the role of the Ministry of Environment and Forests in Bangladesh?
+  44 | Graph RAG  | retrieve=0.027s | llm=2.29s | total=2.31s | q=45. How do regulatory frameworks for medical waste management, divisional author
+  45 | Graph RAG  | retrieve=95.863s | llm=2.43s | total=98.30s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | Graph RAG  | retrieve=0.028s | llm=2.05s | total=2.08s | q=47. How do short-lived climate pollutants such as black carbon, methane, and HFC
+  47 | Graph RAG  | retrieve=0.016s | llm=2.14s | total=2.16s | q=48. What is the Bangladesh Climate Change Strategy and Action Plan (BCCSAP)?
+  48 | Graph RAG  | retrieve=0.028s | llm=2.09s | total=2.12s | q=49. How do the structural weaknesses of the Bangladesh Environment Court Act 201
+  49 | Graph RAG  | retrieve=0.017s | llm=1.46s | total=1.48s | q=50. What is the Lifeweb Project implemented by UNEP in Central Africa?
+
+====================================================
+  RUN 2: ALL GRAPH RAG
+====================================================
+  Queries        : 49
+  Total time     : 548.74s
+  Avg total      : 11.20s  (±28.89s std dev)
+  p50 total      : 2.31s
+  p95 total      : 63.37s
+  Avg retrieve   : 8.866s
+  Avg LLM        : 2.33s
+====================================================
+
+####################################################
+RUN 3: FIXED MIXED ROUTING (odd=Graph RAG, even=Simple RAG)
+####################################################
+
+  01 | Graph RAG  | retrieve=0.019s | llm=3.39s | total=3.40s | q=1. How do environmental governance frameworks, institutional capacity, and enfor
+  02 | Simple RAG | retrieve=0.557s | llm=1.91s | total=2.47s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | Graph RAG  | retrieve=0.018s | llm=2.42s | total=2.44s | q=3. How do regulatory gaps, overlapping mandates, and weak institutional coordina
+  04 | Simple RAG | retrieve=0.271s | llm=1.82s | total=2.09s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | Graph RAG  | retrieve=0.019s | llm=2.24s | total=2.26s | q=5. How do stakeholder participation, civil society engagement, and multi-stakeho
+  06 | Simple RAG | retrieve=0.590s | llm=1.50s | total=2.09s | q=6. What is the role of UNEP in environmental protection?
+  07 | Graph RAG  | retrieve=0.021s | llm=2.51s | total=2.53s | q=7. How do climate change vulnerabilities, geographic exposure, and socioeconomic
+  08 | Simple RAG | retrieve=0.259s | llm=1.50s | total=1.76s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | Graph RAG  | retrieve=62.390s | llm=2.20s | total=64.59s | q=9. How do pollution control laws, monitoring systems, and enforcement agencies w
+  10 | Simple RAG | retrieve=1.118s | llm=1.70s | total=2.82s | q=10. What are the main environmental issues in Bangladesh?
+  11 | Graph RAG  | retrieve=0.020s | llm=4.11s | total=4.13s | q=11. How do legal frameworks governing wildlife conservation, biodiversity protec
+  12 | Simple RAG | retrieve=0.313s | llm=1.56s | total=1.87s | q=12. What is the function of environmental courts in Bangladesh?
+  13 | Graph RAG  | retrieve=112.555s | llm=1.82s | total=114.38s | q=14. What are the key provisions of the Bangladesh Wildlife Conservation and Secu
+  14 | Simple RAG | retrieve=0.602s | llm=2.50s | total=3.10s | q=15. How do international environmental conventions, multilateral agreements, and
+  15 | Graph RAG  | retrieve=0.015s | llm=1.36s | total=1.37s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | Simple RAG | retrieve=0.314s | llm=1.88s | total=2.19s | q=17. How do institutional power imbalances, transparency deficits, and accountabi
+  17 | Graph RAG  | retrieve=0.015s | llm=1.62s | total=1.64s | q=18. What are Ecologically Critical Areas (ECAs) under the Bangladesh Environment
+  18 | Simple RAG | retrieve=0.271s | llm=2.08s | total=2.35s | q=19. How do economic development pressures, rapid industrialization, and urbaniza
+  19 | Graph RAG  | retrieve=0.016s | llm=1.64s | total=1.66s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | Simple RAG | retrieve=0.292s | llm=2.68s | total=2.97s | q=21. How do the Environment Court Act 2010's jurisdictional limitations, procedur
+  21 | Graph RAG  | retrieve=0.017s | llm=1.63s | total=1.65s | q=22. What is the role of the Department of Environment (DoE) in Bangladesh?
+  22 | Simple RAG | retrieve=0.281s | llm=1319.08s | total=1319.36s | q=23. How do community protocols, traditional knowledge systems, and indigenous la
+  23 | Graph RAG  | retrieve=109.067s | llm=2.36s | total=111.43s | q=24. What is the Medical Waste Management and Processing Rules 2008?
+  24 | Simple RAG | retrieve=1.379s | llm=3.26s | total=4.64s | q=25. How do ozone layer protection regulations, international phase-out schedules
+  25 | Graph RAG  | retrieve=0.024s | llm=1.37s | total=1.40s | q=26. What are the main goals of the National Environmental Management Action Plan
+  26 | Simple RAG | retrieve=0.722s | llm=2.16s | total=2.89s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from genetically mo
+  27 | Graph RAG  | retrieve=0.018s | llm=1.95s | total=1.96s | q=28. What are the Environmental Conservation Rules 1997 in Bangladesh?
+  28 | Simple RAG | retrieve=0.988s | llm=1.90s | total=2.89s | q=29. How does UNEP's engagement with indigenous peoples, free prior and informed
+  29 | Graph RAG  | retrieve=0.014s | llm=1.68s | total=1.69s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | Simple RAG | retrieve=0.285s | llm=2.12s | total=2.41s | q=31. How do brick kiln regulation, technology modernization requirements, and emi
+  31 | Graph RAG  | retrieve=0.018s | llm=1.93s | total=1.95s | q=32. What are the key objectives of the National Water Policy of Bangladesh 1998?
+  32 | Simple RAG | retrieve=0.293s | llm=2.90s | total=3.20s | q=33. How do poverty, rural dependence on natural resources, and environmental deg
+  33 | Graph RAG  | retrieve=0.007s | llm=1.68s | total=1.69s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | Simple RAG | retrieve=0.278s | llm=2.14s | total=2.42s | q=35. How do the overlapping mandates of multiple government ministries, sectoral
+  35 | Graph RAG  | retrieve=0.017s | llm=1.36s | total=1.37s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | Simple RAG | retrieve=0.500s | llm=2.13s | total=2.63s | q=37. How do enforcement challenges, vested interests, and inspector manipulation
+  37 | Graph RAG  | retrieve=0.019s | llm=1.52s | total=1.54s | q=38. What are National Environmental Quality Standards (NEQS) in Pakistan?
+  38 | Simple RAG | retrieve=0.306s | llm=2.94s | total=3.25s | q=39. How do the UNEP Poverty-Environment Initiative programs in Guatemala and Taj
+  39 | Graph RAG  | retrieve=45.081s | llm=2.16s | total=47.24s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | Simple RAG | retrieve=0.459s | llm=4.72s | total=5.18s | q=41. How do climate finance mechanisms, nationally determined contributions, and
+  41 | Graph RAG  | retrieve=0.016s | llm=1.76s | total=1.77s | q=42. What is the Intergovernmental Platform on Biodiversity and Ecosystem Service
+  42 | Simple RAG | retrieve=0.450s | llm=2.05s | total=2.50s | q=43. How do water rights allocation, river basin management, and inter-sectoral c
+  43 | Graph RAG  | retrieve=0.022s | llm=1.90s | total=1.92s | q=44. What is the role of the Ministry of Environment and Forests in Bangladesh?
+  44 | Simple RAG | retrieve=0.266s | llm=2.31s | total=2.57s | q=45. How do regulatory frameworks for medical waste management, divisional author
+  45 | Graph RAG  | retrieve=106.663s | llm=2.21s | total=108.87s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | Simple RAG | retrieve=0.353s | llm=2.10s | total=2.46s | q=47. How do short-lived climate pollutants such as black carbon, methane, and HFC
+  47 | Graph RAG  | retrieve=0.108s | llm=1.37s | total=1.47s | q=48. What is the Bangladesh Climate Change Strategy and Action Plan (BCCSAP)?
+  48 | Simple RAG | retrieve=0.391s | llm=1.93s | total=2.32s | q=49. How do the structural weaknesses of the Bangladesh Environment Court Act 201
+  49 | Graph RAG  | retrieve=0.043s | llm=1.35s | total=1.39s | q=50. What is the Lifeweb Project implemented by UNEP in Central Africa?
+
+====================================================
+  RUN 3: FIXED MIXED (odd=Graph RAG, even=Simple RAG)
+====================================================
+  Queries        : 49
+  Total time     : 1868.16s
+  Avg total      : 38.13s  (±188.94s std dev)
+  p50 total      : 2.42s
+  p95 total      : 108.87s
+  Avg retrieve   : 9.138s
+  Avg LLM        : 28.99s
+====================================================
+
+####################################################
+RUN 4: LLM-CLASSIFIED ROUTING (gpt-4o-mini)
+  simple  -> Simple RAG
+  complex -> Graph RAG
+####################################################
+
+  01 | cls=complex | Graph RAG  | classify=0.714s | retrieve=0.039s | llm=2.02s | total=2.06s | q=1. How do environmental governance frameworks, institutional capa
+  02 | cls=simple  | Simple RAG | classify=0.622s | retrieve=0.356s | llm=1.96s | total=2.32s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | cls=complex | Graph RAG  | classify=0.611s | retrieve=0.023s | llm=3.09s | total=3.12s | q=3. How do regulatory gaps, overlapping mandates, and weak institu
+  04 | cls=simple  | Simple RAG | classify=0.719s | retrieve=0.639s | llm=2.20s | total=2.84s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | cls=complex | Graph RAG  | classify=0.601s | retrieve=0.027s | llm=2.15s | total=2.18s | q=5. How do stakeholder participation, civil society engagement, an
+  06 | cls=simple  | Simple RAG | classify=0.695s | retrieve=0.354s | llm=1.57s | total=1.92s | q=6. What is the role of UNEP in environmental protection?
+  07 | cls=complex | Graph RAG  | classify=0.631s | retrieve=0.032s | llm=2.12s | total=2.16s | q=7. How do climate change vulnerabilities, geographic exposure, an
+  08 | cls=simple  | Simple RAG | classify=0.651s | retrieve=0.275s | llm=1.49s | total=1.76s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | cls=complex | Graph RAG  | classify=1.100s | retrieve=113.062s | llm=3.25s | total=116.31s | q=9. How do pollution control laws, monitoring systems, and enforce
+  10 | cls=complex | Graph RAG  | classify=0.843s | retrieve=0.022s | llm=1.38s | total=1.40s | q=10. What are the main environmental issues in Bangladesh?
+  11 | cls=complex | Graph RAG  | classify=0.630s | retrieve=0.036s | llm=2.11s | total=2.15s | q=11. How do legal frameworks governing wildlife conservation, biod
+  12 | cls=simple  | Simple RAG | classify=4.642s | retrieve=0.361s | llm=1.43s | total=1.79s | q=12. What is the function of environmental courts in Bangladesh?
+  13 | cls=simple  | Simple RAG | classify=0.563s | retrieve=0.269s | llm=1.20s | total=1.47s | q=14. What are the key provisions of the Bangladesh Wildlife Conser
+  14 | cls=complex | Graph RAG  | classify=0.542s | retrieve=0.033s | llm=1.61s | total=1.64s | q=15. How do international environmental conventions, multilateral
+  15 | cls=simple  | Simple RAG | classify=0.723s | retrieve=0.293s | llm=1.67s | total=1.97s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | cls=complex | Graph RAG  | classify=0.523s | retrieve=0.032s | llm=2.05s | total=2.09s | q=17. How do institutional power imbalances, transparency deficits,
+  17 | cls=simple  | Simple RAG | classify=0.576s | retrieve=0.274s | llm=1.55s | total=1.83s | q=18. What are Ecologically Critical Areas (ECAs) under the Banglad
+  18 | cls=complex | Graph RAG  | classify=0.551s | retrieve=0.025s | llm=2.31s | total=2.33s | q=19. How do economic development pressures, rapid industrializatio
+  19 | cls=simple  | Simple RAG | classify=1.040s | retrieve=0.412s | llm=1.56s | total=1.97s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | cls=complex | Graph RAG  | classify=1.084s | retrieve=0.042s | llm=2.90s | total=2.95s | q=21. How do the Environment Court Act 2010's jurisdictional limita
+  21 | cls=simple  | Simple RAG | classify=0.583s | retrieve=0.323s | llm=1.50s | total=1.83s | q=22. What is the role of the Department of Environment (DoE) in Ba
+  22 | cls=complex | Graph RAG  | classify=0.896s | retrieve=0.021s | llm=1.76s | total=1.78s | q=23. How do community protocols, traditional knowledge systems, an
+  23 | cls=simple  | Simple RAG | classify=0.573s | retrieve=0.287s | llm=1.29s | total=1.57s | q=24. What is the Medical Waste Management and Processing Rules 200
+  24 | cls=complex | Graph RAG  | classify=0.646s | retrieve=0.029s | llm=1.97s | total=2.00s | q=25. How do ozone layer protection regulations, international phas
+  25 | cls=simple  | Simple RAG | classify=0.634s | retrieve=0.344s | llm=1.19s | total=1.54s | q=26. What are the main goals of the National Environmental Managem
+  26 | cls=complex | Graph RAG  | classify=0.666s | retrieve=0.019s | llm=2.06s | total=2.08s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from
+  27 | cls=simple  | Simple RAG | classify=0.624s | retrieve=0.405s | llm=1.34s | total=1.75s | q=28. What are the Environmental Conservation Rules 1997 in Banglad
+  28 | cls=complex | Graph RAG  | classify=0.617s | retrieve=0.030s | llm=1.59s | total=1.62s | q=29. How does UNEP's engagement with indigenous peoples, free prio
+  29 | cls=simple  | Simple RAG | classify=0.998s | retrieve=0.282s | llm=1.92s | total=2.20s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | cls=complex | Graph RAG  | classify=0.568s | retrieve=0.025s | llm=2.30s | total=2.33s | q=31. How do brick kiln regulation, technology modernization requir
+  31 | cls=simple  | Simple RAG | classify=0.622s | retrieve=0.684s | llm=1.43s | total=2.11s | q=32. What are the key objectives of the National Water Policy of B
+  32 | cls=complex | Graph RAG  | classify=1.051s | retrieve=0.027s | llm=4.13s | total=4.16s | q=33. How do poverty, rural dependence on natural resources, and en
+  33 | cls=simple  | Simple RAG | classify=0.628s | retrieve=0.692s | llm=1.73s | total=2.42s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | cls=complex | Graph RAG  | classify=0.655s | retrieve=0.022s | llm=3.08s | total=3.10s | q=35. How do the overlapping mandates of multiple government minist
+  35 | cls=simple  | Simple RAG | classify=0.640s | retrieve=0.548s | llm=1.19s | total=1.73s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | cls=complex | Graph RAG  | classify=0.656s | retrieve=0.021s | llm=2.79s | total=2.82s | q=37. How do enforcement challenges, vested interests, and inspecto
+  37 | cls=simple  | Simple RAG | classify=0.654s | retrieve=0.637s | llm=1.32s | total=1.95s | q=38. What are National Environmental Quality Standards (NEQS) in P
+  38 | cls=complex | Graph RAG  | classify=0.541s | retrieve=0.022s | llm=2.02s | total=2.04s | q=39. How do the UNEP Poverty-Environment Initiative programs in Gu
+  39 | cls=simple  | Simple RAG | classify=0.541s | retrieve=0.278s | llm=1.41s | total=1.69s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | cls=complex | Graph RAG  | classify=0.728s | retrieve=0.025s | llm=2.33s | total=2.36s | q=41. How do climate finance mechanisms, nationally determined cont
+  41 | cls=simple  | Simple RAG | classify=0.666s | retrieve=0.544s | llm=1.54s | total=2.08s | q=42. What is the Intergovernmental Platform on Biodiversity and Ec
+  42 | cls=complex | Graph RAG  | classify=0.577s | retrieve=0.031s | llm=3.32s | total=3.35s | q=43. How do water rights allocation, river basin management, and i
+  43 | cls=simple  | Simple RAG | classify=0.573s | retrieve=0.544s | llm=1.43s | total=1.97s | q=44. What is the role of the Ministry of Environment and Forests i
+  44 | cls=complex | Graph RAG  | classify=0.656s | retrieve=0.042s | llm=2.38s | total=2.42s | q=45. How do regulatory frameworks for medical waste management, di
+  45 | cls=complex | Graph RAG  | classify=0.607s | retrieve=51.369s | llm=1.83s | total=53.20s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | cls=complex | Graph RAG  | classify=1.116s | retrieve=0.035s | llm=2.06s | total=2.10s | q=47. How do short-lived climate pollutants such as black carbon, m
+  47 | cls=simple  | Simple RAG | classify=0.564s | retrieve=0.367s | llm=1.46s | total=1.82s | q=48. What is the Bangladesh Climate Change Strategy and Action Pla
+  48 | cls=complex | Graph RAG  | classify=0.638s | retrieve=0.026s | llm=1.87s | total=1.89s | q=49. How do the structural weaknesses of the Bangladesh Environmen
+  49 | cls=simple  | Simple RAG | classify=0.848s | retrieve=0.504s | llm=1.63s | total=2.14s | q=50. What is the Lifeweb Project implemented by UNEP in Central Af
+
+====================================================
+  RUN 4: LLM-CLASSIFIED ROUTING (gpt-4o-mini)
+====================================================
+  Queries                : 49
+    -> Classified simple : 23  (46.9%)
+    -> Classified complex: 26  (53.1%)
+  --- Retrieve + LLM (no classifier, comparable to Runs 1-3) ---
+  Total time     : 270.29s
+  Avg total      : 5.52s  (±17.73s std dev)
+  p50 total      : 2.08s
+  p95 total      : 3.35s
+  Avg retrieve   : 3.567s
+  Avg LLM        : 1.95s
+  --- Classifier overhead ---
+  Total classify : 37.83s
+  Avg classify   : 0.772s
+  --- Full pipeline (classify + retrieve + LLM) ---
+  Avg total+cls  : 6.29s  (±17.78s std dev)
+  p50 total+cls  : 2.75s
+  p95 total+cls  : 5.21s
+====================================================
+
+====================================================
+  RETRIEVAL TIME COMPARISON (avg, all runs)
+====================================================
+  Run 1  Simple RAG  avg retrieve : 0.291s
+  Run 2  Graph RAG   avg retrieve : 8.866s
+  Graph overhead vs Simple        : +8.575s  (+2950.9%)
+  Run 4  Classified avg retrieve  : 3.567s
+  Run 4  Avg classifier cost      : 0.772s
+====================================================
+
+====================================================
+  TOTAL TIME COMPARISON (retrieve + LLM, classifier excluded)
+====================================================
+  Run 1  Simple RAG  avg=2.38s  p95=3.51s  std=±0.59s
+  Run 2  Graph RAG   avg=11.20s  p95=63.37s  std=±28.89s
+  Run 3  Fixed mix   avg=38.13s  p95=108.87s  std=±188.94s
+  Run 4  Classified  avg=5.52s  p95=3.35s  std=±17.73s
+  Run 4  Full pipeln avg=6.29s  p95=5.21s  (incl. classify)
+====================================================
+
+====================================================
+  RUN 4 CLASSIFICATION BREAKDOWN
+====================================================
+  Total queries         : 49
+  -> Routed Simple RAG  : 23  (46.9%)
+  -> Routed Graph RAG   : 26  (53.1%)
+====================================================
+(.venv) PS C:\Users\muham\OneDrive\Desktop\Research-Projects\project1> 
+
+
+
+
+
+TEST NO 4
+
+
+
+
+PS C:\Users\muham\OneDrive\Desktop\Research-Projects\project1> & c:\Users\muham\OneDrive\Desktop\Research-Projects\project1\.venv\Scripts\Activate.ps1
+(.venv) PS C:\Users\muham\OneDrive\Desktop\Research-Projects\project1> python .\fixed_routing_runner.py                   
+
+[Warmup] Running one silent query through each approach...
+[Warmup] Done.
+
+
+####################################################
+RUN 1: ALL QUERIES -> SIMPLE RAG
+####################################################
+
+  01 | Simple RAG | retrieve=0.533s | llm=2.89s | total=3.43s | q=1. How do environmental governance frameworks, institutional capacity, and enfor
+  02 | Simple RAG | retrieve=0.283s | llm=1.60s | total=1.88s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | Simple RAG | retrieve=0.269s | llm=2.58s | total=2.85s | q=3. How do regulatory gaps, overlapping mandates, and weak institutional coordina
+  04 | Simple RAG | retrieve=0.269s | llm=1.95s | total=2.22s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | Simple RAG | retrieve=0.270s | llm=2.63s | total=2.90s | q=5. How do stakeholder participation, civil society engagement, and multi-stakeho
+  06 | Simple RAG | retrieve=0.267s | llm=1.57s | total=1.84s | q=6. What is the role of UNEP in environmental protection?
+  07 | Simple RAG | retrieve=0.288s | llm=1.95s | total=2.24s | q=7. How do climate change vulnerabilities, geographic exposure, and socioeconomic
+  08 | Simple RAG | retrieve=0.274s | llm=1.40s | total=1.67s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | Simple RAG | retrieve=0.303s | llm=1.80s | total=2.10s | q=9. How do pollution control laws, monitoring systems, and enforcement agencies w
+  10 | Simple RAG | retrieve=0.269s | llm=1.40s | total=1.67s | q=10. What are the main environmental issues in Bangladesh?
+  11 | Simple RAG | retrieve=0.277s | llm=1.90s | total=2.18s | q=11. How do legal frameworks governing wildlife conservation, biodiversity protec
+  12 | Simple RAG | retrieve=0.287s | llm=2.95s | total=3.23s | q=12. What is the function of environmental courts in Bangladesh?
+  13 | Simple RAG | retrieve=0.299s | llm=1.48s | total=1.78s | q=14. What are the key provisions of the Bangladesh Wildlife Conservation and Secu
+  14 | Simple RAG | retrieve=0.723s | llm=2.24s | total=2.96s | q=15. How do international environmental conventions, multilateral agreements, and
+  15 | Simple RAG | retrieve=0.997s | llm=1.39s | total=2.38s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | Simple RAG | retrieve=0.264s | llm=2.59s | total=2.85s | q=17. How do institutional power imbalances, transparency deficits, and accountabi
+  17 | Simple RAG | retrieve=0.275s | llm=1.62s | total=1.89s | q=18. What are Ecologically Critical Areas (ECAs) under the Bangladesh Environment
+  18 | Simple RAG | retrieve=0.277s | llm=3.19s | total=3.47s | q=19. How do economic development pressures, rapid industrialization, and urbaniza
+  19 | Simple RAG | retrieve=0.857s | llm=1.50s | total=2.36s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | Simple RAG | retrieve=0.275s | llm=2.59s | total=2.87s | q=21. How do the Environment Court Act 2010's jurisdictional limitations, procedur
+  21 | Simple RAG | retrieve=0.740s | llm=1.57s | total=2.31s | q=22. What is the role of the Department of Environment (DoE) in Bangladesh?
+  22 | Simple RAG | retrieve=0.276s | llm=2.08s | total=2.36s | q=23. How do community protocols, traditional knowledge systems, and indigenous la
+  23 | Simple RAG | retrieve=0.296s | llm=1.58s | total=1.88s | q=24. What is the Medical Waste Management and Processing Rules 2008?
+  24 | Simple RAG | retrieve=0.260s | llm=2.01s | total=2.27s | q=25. How do ozone layer protection regulations, international phase-out schedules
+  25 | Simple RAG | retrieve=0.277s | llm=1.50s | total=1.78s | q=26. What are the main goals of the National Environmental Management Action Plan
+  26 | Simple RAG | retrieve=0.270s | llm=2.60s | total=2.87s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from genetically mo
+  27 | Simple RAG | retrieve=0.280s | llm=1.63s | total=1.91s | q=28. What are the Environmental Conservation Rules 1997 in Bangladesh?
+  28 | Simple RAG | retrieve=0.270s | llm=2.20s | total=2.47s | q=29. How does UNEP's engagement with indigenous peoples, free prior and informed
+  29 | Simple RAG | retrieve=0.263s | llm=1.64s | total=1.90s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | Simple RAG | retrieve=0.798s | llm=2.00s | total=2.80s | q=31. How do brick kiln regulation, technology modernization requirements, and emi
+  31 | Simple RAG | retrieve=0.305s | llm=1.40s | total=1.71s | q=32. What are the key objectives of the National Water Policy of Bangladesh 1998?
+  32 | Simple RAG | retrieve=0.263s | llm=2.31s | total=2.57s | q=33. How do poverty, rural dependence on natural resources, and environmental deg
+  33 | Simple RAG | retrieve=0.280s | llm=1.79s | total=2.07s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | Simple RAG | retrieve=0.275s | llm=2.55s | total=2.83s | q=35. How do the overlapping mandates of multiple government ministries, sectoral
+  35 | Simple RAG | retrieve=0.273s | llm=1.41s | total=1.68s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | Simple RAG | retrieve=0.279s | llm=2.40s | total=2.68s | q=37. How do enforcement challenges, vested interests, and inspector manipulation
+  37 | Simple RAG | retrieve=0.258s | llm=1.46s | total=1.72s | q=38. What are National Environmental Quality Standards (NEQS) in Pakistan?
+  38 | Simple RAG | retrieve=0.283s | llm=2.27s | total=2.55s | q=39. How do the UNEP Poverty-Environment Initiative programs in Guatemala and Taj
+  39 | Simple RAG | retrieve=0.285s | llm=1.52s | total=1.81s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | Simple RAG | retrieve=0.304s | llm=2.50s | total=2.80s | q=41. How do climate finance mechanisms, nationally determined contributions, and
+  41 | Simple RAG | retrieve=0.279s | llm=1.43s | total=1.71s | q=42. What is the Intergovernmental Platform on Biodiversity and Ecosystem Service
+  42 | Simple RAG | retrieve=0.741s | llm=2.15s | total=2.89s | q=43. How do water rights allocation, river basin management, and inter-sectoral c
+  43 | Simple RAG | retrieve=0.277s | llm=1.71s | total=1.98s | q=44. What is the role of the Ministry of Environment and Forests in Bangladesh?
+  44 | Simple RAG | retrieve=0.742s | llm=2.83s | total=3.57s | q=45. How do regulatory frameworks for medical waste management, divisional author
+  45 | Simple RAG | retrieve=0.299s | llm=1.46s | total=1.76s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | Simple RAG | retrieve=0.260s | llm=1.65s | total=1.91s | q=47. How do short-lived climate pollutants such as black carbon, methane, and HFC
+  47 | Simple RAG | retrieve=0.290s | llm=1.64s | total=1.93s | q=48. What is the Bangladesh Climate Change Strategy and Action Plan (BCCSAP)?
+  48 | Simple RAG | retrieve=0.273s | llm=2.20s | total=2.47s | q=49. How do the structural weaknesses of the Bangladesh Environment Court Act 201
+  49 | Simple RAG | retrieve=0.279s | llm=1.68s | total=1.96s | q=50. What is the Lifeweb Project implemented by UNEP in Central Africa?
+
+====================================================
+  RUN 1: ALL SIMPLE RAG
+====================================================
+  Queries        : 49
+  Total time     : 113.90s
+  Avg total      : 2.32s  (±0.53s std dev)
+  p50 total      : 2.24s
+  p95 total      : 3.23s
+  Avg retrieve   : 0.358s
+  Avg LLM        : 1.97s
+====================================================
+
+####################################################
+RUN 2: ALL QUERIES -> GRAPH RAG
+####################################################
+
+  01 | Graph RAG  | retrieve=0.021s | llm=4.45s | total=4.47s | q=1. How do environmental governance frameworks, institutional capacity, and enfor
+  02 | Graph RAG  | retrieve=0.018s | llm=1.48s | total=1.50s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | Graph RAG  | retrieve=0.023s | llm=2.63s | total=2.66s | q=3. How do regulatory gaps, overlapping mandates, and weak institutional coordina
+  04 | Graph RAG  | retrieve=0.014s | llm=2.50s | total=2.52s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | Graph RAG  | retrieve=0.023s | llm=1.97s | total=1.99s | q=5. How do stakeholder participation, civil society engagement, and multi-stakeho
+  06 | Graph RAG  | retrieve=0.014s | llm=1.74s | total=1.76s | q=6. What is the role of UNEP in environmental protection?
+  07 | Graph RAG  | retrieve=0.026s | llm=2.70s | total=2.72s | q=7. How do climate change vulnerabilities, geographic exposure, and socioeconomic
+  08 | Graph RAG  | retrieve=0.014s | llm=1.28s | total=1.30s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | Graph RAG  | retrieve=41.177s | llm=2.39s | total=43.57s | q=9. How do pollution control laws, monitoring systems, and enforcement agencies w
+  10 | Graph RAG  | retrieve=0.023s | llm=1.61s | total=1.63s | q=10. What are the main environmental issues in Bangladesh?
+  11 | Graph RAG  | retrieve=0.034s | llm=2.91s | total=2.95s | q=11. How do legal frameworks governing wildlife conservation, biodiversity protec
+  12 | Graph RAG  | retrieve=0.021s | llm=1.39s | total=1.41s | q=12. What is the function of environmental courts in Bangladesh?
+  13 | Graph RAG  | retrieve=106.344s | llm=1.57s | total=107.92s | q=14. What are the key provisions of the Bangladesh Wildlife Conservation and Secu
+  14 | Graph RAG  | retrieve=0.026s | llm=2.38s | total=2.41s | q=15. How do international environmental conventions, multilateral agreements, and
+  15 | Graph RAG  | retrieve=0.017s | llm=1.50s | total=1.51s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | Graph RAG  | retrieve=0.031s | llm=1.83s | total=1.86s | q=17. How do institutional power imbalances, transparency deficits, and accountabi
+  17 | Graph RAG  | retrieve=0.019s | llm=1.20s | total=1.22s | q=18. What are Ecologically Critical Areas (ECAs) under the Bangladesh Environment
+  18 | Graph RAG  | retrieve=0.023s | llm=2.95s | total=2.97s | q=19. How do economic development pressures, rapid industrialization, and urbaniza
+  19 | Graph RAG  | retrieve=0.017s | llm=1.49s | total=1.50s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | Graph RAG  | retrieve=0.025s | llm=3.31s | total=3.33s | q=21. How do the Environment Court Act 2010's jurisdictional limitations, procedur
+  21 | Graph RAG  | retrieve=0.019s | llm=1.50s | total=1.52s | q=22. What is the role of the Department of Environment (DoE) in Bangladesh?
+  22 | Graph RAG  | retrieve=0.022s | llm=2.09s | total=2.12s | q=23. How do community protocols, traditional knowledge systems, and indigenous la
+  23 | Graph RAG  | retrieve=35.158s | llm=2.11s | total=37.26s | q=24. What is the Medical Waste Management and Processing Rules 2008?
+  24 | Graph RAG  | retrieve=0.026s | llm=5.84s | total=5.86s | q=25. How do ozone layer protection regulations, international phase-out schedules
+  25 | Graph RAG  | retrieve=0.017s | llm=1.89s | total=1.91s | q=26. What are the main goals of the National Environmental Management Action Plan
+  26 | Graph RAG  | retrieve=0.022s | llm=2.35s | total=2.37s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from genetically mo
+  27 | Graph RAG  | retrieve=0.014s | llm=1.71s | total=1.73s | q=28. What are the Environmental Conservation Rules 1997 in Bangladesh?
+  28 | Graph RAG  | retrieve=0.026s | llm=2.79s | total=2.82s | q=29. How does UNEP's engagement with indigenous peoples, free prior and informed
+  29 | Graph RAG  | retrieve=0.015s | llm=1.51s | total=1.53s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | Graph RAG  | retrieve=0.034s | llm=2.53s | total=2.57s | q=31. How do brick kiln regulation, technology modernization requirements, and emi
+  31 | Graph RAG  | retrieve=0.020s | llm=1.43s | total=1.45s | q=32. What are the key objectives of the National Water Policy of Bangladesh 1998?
+  32 | Graph RAG  | retrieve=0.034s | llm=3.60s | total=3.64s | q=33. How do poverty, rural dependence on natural resources, and environmental deg
+  33 | Graph RAG  | retrieve=0.014s | llm=1.56s | total=1.57s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | Graph RAG  | retrieve=0.031s | llm=2.37s | total=2.40s | q=35. How do the overlapping mandates of multiple government ministries, sectoral
+  35 | Graph RAG  | retrieve=0.014s | llm=1.26s | total=1.27s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | Graph RAG  | retrieve=0.026s | llm=1.65s | total=1.68s | q=37. How do enforcement challenges, vested interests, and inspector manipulation
+  37 | Graph RAG  | retrieve=0.016s | llm=1.77s | total=1.79s | q=38. What are National Environmental Quality Standards (NEQS) in Pakistan?
+  38 | Graph RAG  | retrieve=0.022s | llm=2.19s | total=2.21s | q=39. How do the UNEP Poverty-Environment Initiative programs in Guatemala and Taj
+  39 | Graph RAG  | retrieve=167.857s | llm=1.81s | total=169.67s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | Graph RAG  | retrieve=0.028s | llm=4.94s | total=4.97s | q=41. How do climate finance mechanisms, nationally determined contributions, and
+  41 | Graph RAG  | retrieve=0.015s | llm=1.64s | total=1.65s | q=42. What is the Intergovernmental Platform on Biodiversity and Ecosystem Service
+  42 | Graph RAG  | retrieve=0.021s | llm=2.11s | total=2.13s | q=43. How do water rights allocation, river basin management, and inter-sectoral c
+  43 | Graph RAG  | retrieve=0.017s | llm=1.51s | total=1.52s | q=44. What is the role of the Ministry of Environment and Forests in Bangladesh?
+  44 | Graph RAG  | retrieve=0.028s | llm=2.23s | total=2.26s | q=45. How do regulatory frameworks for medical waste management, divisional author
+  45 | Graph RAG  | retrieve=128.033s | llm=1.95s | total=129.98s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | Graph RAG  | retrieve=0.031s | llm=2.69s | total=2.72s | q=47. How do short-lived climate pollutants such as black carbon, methane, and HFC
+  47 | Graph RAG  | retrieve=0.016s | llm=2.36s | total=2.38s | q=48. What is the Bangladesh Climate Change Strategy and Action Plan (BCCSAP)?
+  48 | Graph RAG  | retrieve=0.028s | llm=1.88s | total=1.90s | q=49. How do the structural weaknesses of the Bangladesh Environment Court Act 201
+  49 | Graph RAG  | retrieve=0.017s | llm=1.44s | total=1.46s | q=50. What is the Lifeweb Project implemented by UNEP in Central Africa?
+
+====================================================
+  RUN 2: ALL GRAPH RAG
+====================================================
+  Queries        : 49
+  Total time     : 587.53s
+  Avg total      : 11.99s  (±33.49s std dev)
+  p50 total      : 2.13s
+  p95 total      : 43.57s
+  Avg retrieve   : 9.786s
+  Avg LLM        : 2.20s
+====================================================
+
+####################################################
+RUN 3: FIXED MIXED ROUTING (odd=Graph RAG, even=Simple RAG)
+####################################################
+
+  01 | Graph RAG  | retrieve=0.020s | llm=2.51s | total=2.53s | q=1. How do environmental governance frameworks, institutional capacity, and enfor
+  02 | Simple RAG | retrieve=0.422s | llm=1.55s | total=1.97s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | Graph RAG  | retrieve=0.019s | llm=2.44s | total=2.46s | q=3. How do regulatory gaps, overlapping mandates, and weak institutional coordina
+  04 | Simple RAG | retrieve=0.317s | llm=1.75s | total=2.07s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | Graph RAG  | retrieve=0.018s | llm=2.01s | total=2.03s | q=5. How do stakeholder participation, civil society engagement, and multi-stakeho
+  06 | Simple RAG | retrieve=0.286s | llm=1.98s | total=2.27s | q=6. What is the role of UNEP in environmental protection?
+  07 | Graph RAG  | retrieve=0.022s | llm=2.55s | total=2.57s | q=7. How do climate change vulnerabilities, geographic exposure, and socioeconomic
+  08 | Simple RAG | retrieve=0.278s | llm=1.58s | total=1.86s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | Graph RAG  | retrieve=85.835s | llm=3.19s | total=89.03s | q=9. How do pollution control laws, monitoring systems, and enforcement agencies w
+  10 | Simple RAG | retrieve=0.856s | llm=1.97s | total=2.83s | q=10. What are the main environmental issues in Bangladesh?
+  11 | Graph RAG  | retrieve=0.022s | llm=2.95s | total=2.98s | q=11. How do legal frameworks governing wildlife conservation, biodiversity protec
+  12 | Simple RAG | retrieve=0.256s | llm=1.54s | total=1.79s | q=12. What is the function of environmental courts in Bangladesh?
+  13 | Graph RAG  | retrieve=45.270s | llm=2.51s | total=47.78s | q=14. What are the key provisions of the Bangladesh Wildlife Conservation and Secu
+  14 | Simple RAG | retrieve=1.923s | llm=2.73s | total=4.65s | q=15. How do international environmental conventions, multilateral agreements, and
+  15 | Graph RAG  | retrieve=0.015s | llm=2.36s | total=2.38s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | Simple RAG | retrieve=0.315s | llm=4.11s | total=4.42s | q=17. How do institutional power imbalances, transparency deficits, and accountabi
+  17 | Graph RAG  | retrieve=0.016s | llm=1.42s | total=1.43s | q=18. What are Ecologically Critical Areas (ECAs) under the Bangladesh Environment
+  18 | Simple RAG | retrieve=0.336s | llm=2.55s | total=2.88s | q=19. How do economic development pressures, rapid industrialization, and urbaniza
+  19 | Graph RAG  | retrieve=0.016s | llm=2.91s | total=2.92s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | Simple RAG | retrieve=0.351s | llm=2.04s | total=2.39s | q=21. How do the Environment Court Act 2010's jurisdictional limitations, procedur
+  21 | Graph RAG  | retrieve=0.018s | llm=1.58s | total=1.60s | q=22. What is the role of the Department of Environment (DoE) in Bangladesh?
+  22 | Simple RAG | retrieve=0.286s | llm=2.18s | total=2.47s | q=23. How do community protocols, traditional knowledge systems, and indigenous la
+  23 | Graph RAG  | retrieve=76.391s | llm=2.47s | total=78.86s | q=24. What is the Medical Waste Management and Processing Rules 2008?
+  24 | Simple RAG | retrieve=0.552s | llm=3.13s | total=3.68s | q=25. How do ozone layer protection regulations, international phase-out schedules
+  25 | Graph RAG  | retrieve=0.015s | llm=1.90s | total=1.91s | q=26. What are the main goals of the National Environmental Management Action Plan
+  26 | Simple RAG | retrieve=0.513s | llm=2.98s | total=3.49s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from genetically mo
+  27 | Graph RAG  | retrieve=0.019s | llm=1.31s | total=1.33s | q=28. What are the Environmental Conservation Rules 1997 in Bangladesh?
+  28 | Simple RAG | retrieve=0.241s | llm=2.36s | total=2.60s | q=29. How does UNEP's engagement with indigenous peoples, free prior and informed
+  29 | Graph RAG  | retrieve=0.026s | llm=1.43s | total=1.46s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | Simple RAG | retrieve=0.280s | llm=1.77s | total=2.05s | q=31. How do brick kiln regulation, technology modernization requirements, and emi
+  31 | Graph RAG  | retrieve=0.024s | llm=1.72s | total=1.75s | q=32. What are the key objectives of the National Water Policy of Bangladesh 1998?
+  32 | Simple RAG | retrieve=0.287s | llm=2.45s | total=2.74s | q=33. How do poverty, rural dependence on natural resources, and environmental deg
+  33 | Graph RAG  | retrieve=0.013s | llm=2.07s | total=2.09s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | Simple RAG | retrieve=0.401s | llm=2.52s | total=2.92s | q=35. How do the overlapping mandates of multiple government ministries, sectoral
+  35 | Graph RAG  | retrieve=0.014s | llm=1.62s | total=1.63s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | Simple RAG | retrieve=0.409s | llm=2.27s | total=2.68s | q=37. How do enforcement challenges, vested interests, and inspector manipulation
+  37 | Graph RAG  | retrieve=0.020s | llm=1.58s | total=1.60s | q=38. What are National Environmental Quality Standards (NEQS) in Pakistan?
+  38 | Simple RAG | retrieve=0.278s | llm=1.70s | total=1.98s | q=39. How do the UNEP Poverty-Environment Initiative programs in Guatemala and Taj
+  39 | Graph RAG  | retrieve=178.462s | llm=1.60s | total=180.06s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | Simple RAG | retrieve=1.468s | llm=5.20s | total=6.67s | q=41. How do climate finance mechanisms, nationally determined contributions, and
+  41 | Graph RAG  | retrieve=0.015s | llm=1.92s | total=1.93s | q=42. What is the Intergovernmental Platform on Biodiversity and Ecosystem Service
+  42 | Simple RAG | retrieve=0.551s | llm=2.68s | total=3.23s | q=43. How do water rights allocation, river basin management, and inter-sectoral c
+  43 | Graph RAG  | retrieve=0.018s | llm=1.67s | total=1.69s | q=44. What is the role of the Ministry of Environment and Forests in Bangladesh?
+  44 | Simple RAG | retrieve=0.277s | llm=2.86s | total=3.13s | q=45. How do regulatory frameworks for medical waste management, divisional author
+  45 | Graph RAG  | retrieve=75.396s | llm=1.90s | total=77.29s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | Simple RAG | retrieve=1.329s | llm=2.48s | total=3.81s | q=47. How do short-lived climate pollutants such as black carbon, methane, and HFC
+  47 | Graph RAG  | retrieve=0.025s | llm=2.09s | total=2.12s | q=48. What is the Bangladesh Climate Change Strategy and Action Plan (BCCSAP)?
+  48 | Simple RAG | retrieve=0.271s | llm=2.61s | total=2.88s | q=49. How do the structural weaknesses of the Bangladesh Environment Court Act 201
+  49 | Graph RAG  | retrieve=0.016s | llm=1.88s | total=1.90s | q=50. What is the Lifeweb Project implemented by UNEP in Central Africa?
+
+====================================================
+  RUN 3: FIXED MIXED (odd=Graph RAG, even=Simple RAG)
+====================================================
+  Queries        : 49
+  Total time     : 584.78s
+  Avg total      : 11.93s  (±31.68s std dev)
+  p50 total      : 2.47s
+  p95 total      : 77.29s
+  Avg retrieve   : 9.678s
+  Avg LLM        : 2.26s
+====================================================
+
+####################################################
+RUN 4: LLM-CLASSIFIED ROUTING (gpt-4o-mini)
+  simple  -> Simple RAG
+  complex -> Graph RAG
+####################################################
+
+  01 | cls=complex | Graph RAG  | classify=1.133s | retrieve=0.023s | llm=2.30s | total=2.32s | q=1. How do environmental governance frameworks, institutional capa
+  02 | cls=simple  | Simple RAG | classify=0.671s | retrieve=0.514s | llm=1.65s | total=2.16s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | cls=complex | Graph RAG  | classify=1.041s | retrieve=0.020s | llm=2.33s | total=2.35s | q=3. How do regulatory gaps, overlapping mandates, and weak institu
+  04 | cls=simple  | Simple RAG | classify=0.693s | retrieve=0.559s | llm=1.46s | total=2.02s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | cls=complex | Graph RAG  | classify=0.807s | retrieve=0.026s | llm=2.21s | total=2.24s | q=5. How do stakeholder participation, civil society engagement, an
+  06 | cls=simple  | Simple RAG | classify=0.715s | retrieve=0.952s | llm=1.66s | total=2.61s | q=6. What is the role of UNEP in environmental protection?
+  07 | cls=complex | Graph RAG  | classify=0.818s | retrieve=0.024s | llm=2.46s | total=2.48s | q=7. How do climate change vulnerabilities, geographic exposure, an
+  08 | cls=simple  | Simple RAG | classify=0.650s | retrieve=0.527s | llm=1.81s | total=2.33s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | cls=complex | Graph RAG  | classify=0.712s | retrieve=58.285s | llm=2.18s | total=60.47s | q=9. How do pollution control laws, monitoring systems, and enforce
+  10 | cls=complex | Graph RAG  | classify=1.019s | retrieve=0.017s | llm=1.54s | total=1.56s | q=10. What are the main environmental issues in Bangladesh?
+  11 | cls=complex | Graph RAG  | classify=0.672s | retrieve=0.027s | llm=2.00s | total=2.03s | q=11. How do legal frameworks governing wildlife conservation, biod
+  12 | cls=simple  | Simple RAG | classify=0.624s | retrieve=0.560s | llm=1.82s | total=2.38s | q=12. What is the function of environmental courts in Bangladesh?
+  13 | cls=simple  | Simple RAG | classify=0.622s | retrieve=0.283s | llm=1.44s | total=1.72s | q=14. What are the key provisions of the Bangladesh Wildlife Conser
+  14 | cls=complex | Graph RAG  | classify=0.707s | retrieve=0.020s | llm=2.83s | total=2.85s | q=15. How do international environmental conventions, multilateral
+  15 | cls=simple  | Simple RAG | classify=0.691s | retrieve=0.549s | llm=1.42s | total=1.97s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | cls=complex | Graph RAG  | classify=0.626s | retrieve=0.023s | llm=3.07s | total=3.09s | q=17. How do institutional power imbalances, transparency deficits,
+  17 | cls=simple  | Simple RAG | classify=0.616s | retrieve=0.535s | llm=2.38s | total=2.92s | q=18. What are Ecologically Critical Areas (ECAs) under the Banglad
+  18 | cls=complex | Graph RAG  | classify=0.636s | retrieve=0.020s | llm=2.12s | total=2.14s | q=19. How do economic development pressures, rapid industrializatio
+  19 | cls=simple  | Simple RAG | classify=0.826s | retrieve=0.383s | llm=2.02s | total=2.41s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | cls=complex | Graph RAG  | classify=1.238s | retrieve=0.020s | llm=4.23s | total=4.25s | q=21. How do the Environment Court Act 2010's jurisdictional limita
+  21 | cls=simple  | Simple RAG | classify=0.634s | retrieve=0.347s | llm=2.67s | total=3.02s | q=22. What is the role of the Department of Environment (DoE) in Ba
+  22 | cls=complex | Graph RAG  | classify=0.668s | retrieve=0.022s | llm=2.89s | total=2.91s | q=23. How do community protocols, traditional knowledge systems, an
+  23 | cls=simple  | Simple RAG | classify=1.184s | retrieve=0.333s | llm=2.24s | total=2.58s | q=24. What is the Medical Waste Management and Processing Rules 200
+  24 | cls=complex | Graph RAG  | classify=1.266s | retrieve=0.031s | llm=3.04s | total=3.07s | q=25. How do ozone layer protection regulations, international phas
+  25 | cls=simple  | Simple RAG | classify=1.065s | retrieve=0.342s | llm=2.72s | total=3.06s | q=26. What are the main goals of the National Environmental Managem
+  26 | cls=complex | Graph RAG  | classify=1.124s | retrieve=0.017s | llm=2.90s | total=2.91s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from
+  27 | cls=simple  | Simple RAG | classify=1.173s | retrieve=0.320s | llm=2.24s | total=2.56s | q=28. What are the Environmental Conservation Rules 1997 in Banglad
+  28 | cls=complex | Graph RAG  | classify=0.621s | retrieve=0.021s | llm=2.19s | total=2.21s | q=29. How does UNEP's engagement with indigenous peoples, free prio
+  29 | cls=simple  | Simple RAG | classify=0.961s | retrieve=0.355s | llm=1.59s | total=1.95s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | cls=complex | Graph RAG  | classify=3.334s | retrieve=0.020s | llm=2.57s | total=2.59s | q=31. How do brick kiln regulation, technology modernization requir
+  31 | cls=simple  | Simple RAG | classify=0.709s | retrieve=0.389s | llm=1.51s | total=1.90s | q=32. What are the key objectives of the National Water Policy of B
+  32 | cls=complex | Graph RAG  | classify=0.607s | retrieve=0.020s | llm=2.24s | total=2.26s | q=33. How do poverty, rural dependence on natural resources, and en
+  33 | cls=simple  | Simple RAG | classify=0.694s | retrieve=0.348s | llm=1.93s | total=2.28s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | cls=complex | Graph RAG  | classify=1.224s | retrieve=0.021s | llm=2.99s | total=3.01s | q=35. How do the overlapping mandates of multiple government minist
+  35 | cls=simple  | Simple RAG | classify=0.673s | retrieve=0.348s | llm=1.37s | total=1.72s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | cls=complex | Graph RAG  | classify=0.556s | retrieve=0.020s | llm=2.21s | total=2.23s | q=37. How do enforcement challenges, vested interests, and inspecto
+  37 | cls=simple  | Simple RAG | classify=0.881s | retrieve=0.420s | llm=1.39s | total=1.81s | q=38. What are National Environmental Quality Standards (NEQS) in P
+  38 | cls=complex | Graph RAG  | classify=0.603s | retrieve=0.021s | llm=2.88s | total=2.90s | q=39. How do the UNEP Poverty-Environment Initiative programs in Gu
+  39 | cls=simple  | Simple RAG | classify=0.734s | retrieve=0.370s | llm=1.85s | total=2.22s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | cls=complex | Graph RAG  | classify=0.725s | retrieve=0.018s | llm=3.07s | total=3.09s | q=41. How do climate finance mechanisms, nationally determined cont
+  41 | cls=simple  | Simple RAG | classify=0.713s | retrieve=0.349s | llm=2.03s | total=2.38s | q=42. What is the Intergovernmental Platform on Biodiversity and Ec
+  42 | cls=complex | Graph RAG  | classify=0.762s | retrieve=0.020s | llm=2.93s | total=2.95s | q=43. How do water rights allocation, river basin management, and i
+  43 | cls=simple  | Simple RAG | classify=0.733s | retrieve=0.412s | llm=1.83s | total=2.25s | q=44. What is the role of the Ministry of Environment and Forests i
+  44 | cls=complex | Graph RAG  | classify=0.672s | retrieve=0.023s | llm=4.27s | total=4.29s | q=45. How do regulatory frameworks for medical waste management, di
+  45 | cls=complex | Graph RAG  | classify=1.695s | retrieve=77.046s | llm=1.83s | total=78.87s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | cls=complex | Graph RAG  | classify=0.700s | retrieve=0.023s | llm=2.28s | total=2.30s | q=47. How do short-lived climate pollutants such as black carbon, m
+  47 | cls=simple  | Simple RAG | classify=0.564s | retrieve=0.322s | llm=1.36s | total=1.68s | q=48. What is the Bangladesh Climate Change Strategy and Action Pla
+  48 | cls=complex | Graph RAG  | classify=0.858s | retrieve=0.021s | llm=1.58s | total=1.60s | q=49. How do the structural weaknesses of the Bangladesh Environmen
+  49 | cls=simple  | Simple RAG | classify=0.584s | retrieve=0.338s | llm=1.46s | total=1.79s | q=50. What is the Lifeweb Project implemented by UNEP in Central Af
+
+====================================================
+  RUN 4: LLM-CLASSIFIED ROUTING (gpt-4o-mini)
+====================================================
+  Queries                : 49
+    -> Classified simple : 23  (46.9%)
+    -> Classified complex: 26  (53.1%)
+  --- Retrieve + LLM (no classifier, comparable to Runs 1-3) ---
+  Total time     : 254.69s
+  Avg total      : 5.20s  (±13.58s std dev)
+  p50 total      : 2.35s
+  p95 total      : 4.25s
+  Avg retrieve   : 2.974s
+  Avg LLM        : 2.22s
+  --- Classifier overhead ---
+  Total classify : 42.23s
+  Avg classify   : 0.862s
+  --- Full pipeline (classify + retrieve + LLM) ---
+  Avg total+cls  : 6.06s  (±13.67s std dev)
+  p50 total+cls  : 3.09s
+  p95 total+cls  : 5.49s
+====================================================
+
+====================================================
+  RETRIEVAL TIME COMPARISON (avg, all runs)
+====================================================
+  Run 1  Simple RAG  avg retrieve : 0.358s
+  Run 2  Graph RAG   avg retrieve : 9.786s
+  Graph overhead vs Simple        : +9.429s  (+2635.7%)
+  Run 4  Classified avg retrieve  : 2.974s
+  Run 4  Avg classifier cost      : 0.862s
+====================================================
+
+====================================================
+  TOTAL TIME COMPARISON (retrieve + LLM, classifier excluded)
+====================================================
+  Run 1  Simple RAG  avg=2.32s  p95=3.23s  std=±0.53s
+  Run 2  Graph RAG   avg=11.99s  p95=43.57s  std=±33.49s
+  Run 3  Fixed mix   avg=11.93s  p95=77.29s  std=±31.68s
+  Run 4  Classified  avg=5.20s  p95=4.25s  std=±13.58s
+  Run 4  Full pipeln avg=6.06s  p95=5.49s  (incl. classify)
+====================================================
+
+====================================================
+  RUN 4 CLASSIFICATION BREAKDOWN
+====================================================
+  Total queries         : 49
+  -> Routed Simple RAG  : 23  (46.9%)
+  -> Routed Graph RAG   : 26  (53.1%)
+====================================================
+(.venv) PS C:\Users\muham\OneDrive\Desktop\Research-Projects\project1>                                                                                                                                                                                                                                                                                                        
+
+
+
+
+
+
+
+Test no 5
+
+
+
+
+w do international environmental conventions, multilateral agreements, and
+  15 | Simple RAG | retrieve=0.265s | llm=1.86s | total=2.13s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | Simple RAG | retrieve=0.329s | llm=3.26s | total=3.59s | q=17. How do institutional power imbalances, transparency deficits, and accountabi
+  17 | Simple RAG | retrieve=0.362s | llm=2.25s | total=2.62s | q=18. What are Ecologically Critical Areas (ECAs) under the Bangladesh Environment
+  18 | Simple RAG | retrieve=0.271s | llm=2.28s | total=2.55s | q=19. How do economic development pressures, rapid industrialization, and urbaniza
+  19 | Simple RAG | retrieve=0.280s | llm=2.24s | total=2.52s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | Simple RAG | retrieve=0.286s | llm=3.81s | total=4.10s | q=21. How do the Environment Court Act 2010's jurisdictional limitations, procedur
+  21 | Simple RAG | retrieve=0.270s | llm=2.05s | total=2.32s | q=22. What is the role of the Department of Environment (DoE) in Bangladesh?
+  22 | Simple RAG | retrieve=0.273s | llm=2.21s | total=2.49s | q=23. How do community protocols, traditional knowledge systems, and indigenous la
+  23 | Simple RAG | retrieve=0.313s | llm=1.77s | total=2.08s | q=24. What is the Medical Waste Management and Processing Rules 2008?
+  24 | Simple RAG | retrieve=0.258s | llm=2.96s | total=3.22s | q=25. How do ozone layer protection regulations, international phase-out schedules
+  25 | Simple RAG | retrieve=0.299s | llm=1.61s | total=1.91s | q=26. What are the main goals of the National Environmental Management Action Plan
+  26 | Simple RAG | retrieve=0.252s | llm=2.21s | total=2.46s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from genetically mo
+  27 | Simple RAG | retrieve=0.248s | llm=1.89s | total=2.14s | q=28. What are the Environmental Conservation Rules 1997 in Bangladesh?
+  28 | Simple RAG | retrieve=0.278s | llm=2.80s | total=3.08s | q=29. How does UNEP's engagement with indigenous peoples, free prior and informed
+  29 | Simple RAG | retrieve=0.309s | llm=2.18s | total=2.48s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | Simple RAG | retrieve=0.264s | llm=2.11s | total=2.38s | q=31. How do brick kiln regulation, technology modernization requirements, and emi
+  31 | Simple RAG | retrieve=0.267s | llm=1.43s | total=1.69s | q=32. What are the key objectives of the National Water Policy of Bangladesh 1998?
+  32 | Simple RAG | retrieve=0.269s | llm=2.00s | total=2.27s | q=33. How do poverty, rural dependence on natural resources, and environmental deg
+  33 | Simple RAG | retrieve=0.240s | llm=1.96s | total=2.20s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | Simple RAG | retrieve=0.333s | llm=2.76s | total=3.09s | q=35. How do the overlapping mandates of multiple government ministries, sectoral
+  35 | Simple RAG | retrieve=0.281s | llm=1.61s | total=1.89s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | Simple RAG | retrieve=0.263s | llm=1.68s | total=1.94s | q=37. How do enforcement challenges, vested interests, and inspector manipulation
+  37 | Simple RAG | retrieve=0.298s | llm=1.93s | total=2.23s | q=38. What are National Environmental Quality Standards (NEQS) in Pakistan?
+  38 | Simple RAG | retrieve=0.263s | llm=2.85s | total=3.11s | q=39. How do the UNEP Poverty-Environment Initiative programs in Guatemala and Taj
+  39 | Simple RAG | retrieve=0.274s | llm=2.03s | total=2.30s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | Simple RAG | retrieve=0.261s | llm=4.51s | total=4.77s | q=41. How do climate finance mechanisms, nationally determined contributions, and
+  41 | Simple RAG | retrieve=0.282s | llm=1.68s | total=1.96s | q=42. What is the Intergovernmental Platform on Biodiversity and Ecosystem Service
+  42 | Simple RAG | retrieve=0.260s | llm=2.46s | total=2.72s | q=43. How do water rights allocation, river basin management, and inter-sectoral c
+  43 | Simple RAG | retrieve=0.275s | llm=2.31s | total=2.59s | q=44. What is the role of the Ministry of Environment and Forests in Bangladesh?
+  44 | Simple RAG | retrieve=0.308s | llm=4.43s | total=4.74s | q=45. How do regulatory frameworks for medical waste management, divisional author
+  45 | Simple RAG | retrieve=0.268s | llm=1.73s | total=1.99s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | Simple RAG | retrieve=4.402s | llm=2.92s | total=7.33s | q=47. How do short-lived climate pollutants such as black carbon, methane, and HFC
+  47 | Simple RAG | retrieve=0.259s | llm=1.75s | total=2.01s | q=48. What is the Bangladesh Climate Change Strategy and Action Plan (BCCSAP)?
+  48 | Simple RAG | retrieve=0.245s | llm=3.38s | total=3.63s | q=49. How do the structural weaknesses of the Bangladesh Environment Court Act 201
+  49 | Simple RAG | retrieve=0.266s | llm=2.10s | total=2.37s | q=50. What is the Lifeweb Project implemented by UNEP in Central Africa?
+
+====================================================
+  RUN 1: ALL SIMPLE RAG
+====================================================
+  Queries        : 49
+  Total time     : 134.93s
+  Avg total      : 2.75s  (±1.02s std dev)
+  p50 total      : 2.48s
+  p95 total      : 4.65s
+  Avg retrieve   : 0.368s
+  Avg LLM        : 2.39s
+====================================================
+
+####################################################
+RUN 2: ALL QUERIES -> GRAPH RAG
+####################################################
+
+  01 | Graph RAG  | retrieve=0.020s | llm=2.70s | total=2.72s | q=1. How do environmental governance frameworks, institutional capacity, and enfor
+  02 | Graph RAG  | retrieve=0.012s | llm=2.86s | total=2.87s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | Graph RAG  | retrieve=0.027s | llm=4.81s | total=4.83s | q=3. How do regulatory gaps, overlapping mandates, and weak institutional coordina
+  04 | Graph RAG  | retrieve=0.015s | llm=1.96s | total=1.97s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | Graph RAG  | retrieve=0.026s | llm=3.66s | total=3.69s | q=5. How do stakeholder participation, civil society engagement, and multi-stakeho
+  06 | Graph RAG  | retrieve=0.017s | llm=2.89s | total=2.91s | q=6. What is the role of UNEP in environmental protection?
+  07 | Graph RAG  | retrieve=0.028s | llm=4.17s | total=4.20s | q=7. How do climate change vulnerabilities, geographic exposure, and socioeconomic
+  08 | Graph RAG  | retrieve=0.014s | llm=1.44s | total=1.45s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | Graph RAG  | retrieve=60.383s | llm=2.96s | total=63.35s | q=9. How do pollution control laws, monitoring systems, and enforcement agencies w
+  10 | Graph RAG  | retrieve=0.018s | llm=1.37s | total=1.39s | q=10. What are the main environmental issues in Bangladesh?
+  11 | Graph RAG  | retrieve=0.025s | llm=2.13s | total=2.15s | q=11. How do legal frameworks governing wildlife conservation, biodiversity protec
+  12 | Graph RAG  | retrieve=0.014s | llm=1.95s | total=1.96s | q=12. What is the function of environmental courts in Bangladesh?
+  13 | Graph RAG  | retrieve=87.269s | llm=2.13s | total=89.40s | q=14. What are the key provisions of the Bangladesh Wildlife Conservation and Secu
+  14 | Graph RAG  | retrieve=0.023s | llm=2.59s | total=2.61s | q=15. How do international environmental conventions, multilateral agreements, and
+  15 | Graph RAG  | retrieve=0.015s | llm=4.69s | total=4.70s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | Graph RAG  | retrieve=0.025s | llm=3.00s | total=3.02s | q=17. How do institutional power imbalances, transparency deficits, and accountabi
+  17 | Graph RAG  | retrieve=0.016s | llm=2.08s | total=2.10s | q=18. What are Ecologically Critical Areas (ECAs) under the Bangladesh Environment
+  18 | Graph RAG  | retrieve=0.021s | llm=2.62s | total=2.64s | q=19. How do economic development pressures, rapid industrialization, and urbaniza
+  19 | Graph RAG  | retrieve=0.016s | llm=5.84s | total=5.85s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | Graph RAG  | retrieve=0.023s | llm=3.42s | total=3.45s | q=21. How do the Environment Court Act 2010's jurisdictional limitations, procedur
+  21 | Graph RAG  | retrieve=0.017s | llm=2.18s | total=2.20s | q=22. What is the role of the Department of Environment (DoE) in Bangladesh?
+  22 | Graph RAG  | retrieve=0.022s | llm=2.74s | total=2.76s | q=23. How do community protocols, traditional knowledge systems, and indigenous la
+  23 | Graph RAG  | retrieve=40.661s | llm=2.25s | total=42.91s | q=24. What is the Medical Waste Management and Processing Rules 2008?
+  24 | Graph RAG  | retrieve=0.026s | llm=2.49s | total=2.52s | q=25. How do ozone layer protection regulations, international phase-out schedules
+  25 | Graph RAG  | retrieve=0.017s | llm=1.80s | total=1.81s | q=26. What are the main goals of the National Environmental Management Action Plan
+  26 | Graph RAG  | retrieve=0.021s | llm=2.16s | total=2.18s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from genetically mo
+  27 | Graph RAG  | retrieve=0.014s | llm=1.70s | total=1.72s | q=28. What are the Environmental Conservation Rules 1997 in Bangladesh?
+  28 | Graph RAG  | retrieve=0.025s | llm=1.75s | total=1.78s | q=29. How does UNEP's engagement with indigenous peoples, free prior and informed
+  29 | Graph RAG  | retrieve=0.012s | llm=2.13s | total=2.14s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | Graph RAG  | retrieve=0.025s | llm=2.61s | total=2.64s | q=31. How do brick kiln regulation, technology modernization requirements, and emi
+  31 | Graph RAG  | retrieve=0.018s | llm=1.72s | total=1.73s | q=32. What are the key objectives of the National Water Policy of Bangladesh 1998?
+  32 | Graph RAG  | retrieve=0.028s | llm=4.63s | total=4.66s | q=33. How do poverty, rural dependence on natural resources, and environmental deg
+  33 | Graph RAG  | retrieve=0.012s | llm=2.48s | total=2.49s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | Graph RAG  | retrieve=0.026s | llm=2.56s | total=2.59s | q=35. How do the overlapping mandates of multiple government ministries, sectoral
+  35 | Graph RAG  | retrieve=0.014s | llm=1.55s | total=1.56s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | Graph RAG  | retrieve=0.023s | llm=2.06s | total=2.08s | q=37. How do enforcement challenges, vested interests, and inspector manipulation
+  37 | Graph RAG  | retrieve=0.015s | llm=2.17s | total=2.19s | q=38. What are National Environmental Quality Standards (NEQS) in Pakistan?
+  38 | Graph RAG  | retrieve=0.022s | llm=2.41s | total=2.43s | q=39. How do the UNEP Poverty-Environment Initiative programs in Guatemala and Taj
+  39 | Graph RAG  | retrieve=96.864s | llm=2.08s | total=98.95s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | Graph RAG  | retrieve=0.024s | llm=6.31s | total=6.34s | q=41. How do climate finance mechanisms, nationally determined contributions, and
+  41 | Graph RAG  | retrieve=0.015s | llm=2.26s | total=2.27s | q=42. What is the Intergovernmental Platform on Biodiversity and Ecosystem Service
+  42 | Graph RAG  | retrieve=0.021s | llm=3.25s | total=3.27s | q=43. How do water rights allocation, river basin management, and inter-sectoral c
+  43 | Graph RAG  | retrieve=0.017s | llm=5.98s | total=6.00s | q=44. What is the role of the Ministry of Environment and Forests in Bangladesh?
+  44 | Graph RAG  | retrieve=0.028s | llm=4.35s | total=4.38s | q=45. How do regulatory frameworks for medical waste management, divisional author
+  45 | Graph RAG  | retrieve=80.186s | llm=3.88s | total=84.07s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | Graph RAG  | retrieve=0.029s | llm=4.18s | total=4.21s | q=47. How do short-lived climate pollutants such as black carbon, methane, and HFC
+  47 | Graph RAG  | retrieve=0.014s | llm=3.16s | total=3.17s | q=48. What is the Bangladesh Climate Change Strategy and Action Plan (BCCSAP)?
+  48 | Graph RAG  | retrieve=0.027s | llm=3.03s | total=3.06s | q=49. How do the structural weaknesses of the Bangladesh Environment Court Act 201
+  49 | Graph RAG  | retrieve=0.015s | llm=2.06s | total=2.08s | q=50. What is the Lifeweb Project implemented by UNEP in Central Africa?
+
+====================================================
+  RUN 2: ALL GRAPH RAG
+====================================================
+  Queries        : 49
+  Total time     : 507.48s
+  Avg total      : 10.36s  (±23.23s std dev)
+  p50 total      : 2.64s
+  p95 total      : 63.35s
+  Avg retrieve   : 7.474s
+  Avg LLM        : 2.88s
+====================================================
+
+####################################################
+RUN 3: FIXED MIXED ROUTING (odd=Graph RAG, even=Simple RAG)
+####################################################
+
+  01 | Graph RAG  | retrieve=0.020s | llm=3.17s | total=3.18s | q=1. How do environmental governance frameworks, institutional capacity, and enfor
+  02 | Simple RAG | retrieve=0.368s | llm=1.88s | total=2.25s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | Graph RAG  | retrieve=0.018s | llm=3.70s | total=3.72s | q=3. How do regulatory gaps, overlapping mandates, and weak institutional coordina
+  04 | Simple RAG | retrieve=0.329s | llm=2.29s | total=2.62s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | Graph RAG  | retrieve=0.022s | llm=2.82s | total=2.84s | q=5. How do stakeholder participation, civil society engagement, and multi-stakeho
+  06 | Simple RAG | retrieve=0.336s | llm=1.67s | total=2.00s | q=6. What is the role of UNEP in environmental protection?
+  07 | Graph RAG  | retrieve=0.021s | llm=2.81s | total=2.83s | q=7. How do climate change vulnerabilities, geographic exposure, and socioeconomic
+  08 | Simple RAG | retrieve=0.264s | llm=2.10s | total=2.36s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | Graph RAG  | retrieve=78.527s | llm=4.02s | total=82.54s | q=9. How do pollution control laws, monitoring systems, and enforcement agencies w
+  10 | Simple RAG | retrieve=0.560s | llm=2.85s | total=3.41s | q=10. What are the main environmental issues in Bangladesh?
+  11 | Graph RAG  | retrieve=0.028s | llm=4.73s | total=4.76s | q=11. How do legal frameworks governing wildlife conservation, biodiversity protec
+  12 | Simple RAG | retrieve=0.570s | llm=3.71s | total=4.28s | q=12. What is the function of environmental courts in Bangladesh?
+  13 | Graph RAG  | retrieve=38.149s | llm=1.97s | total=40.12s | q=14. What are the key provisions of the Bangladesh Wildlife Conservation and Secu
+  14 | Simple RAG | retrieve=0.548s | llm=2.01s | total=2.55s | q=15. How do international environmental conventions, multilateral agreements, and
+  15 | Graph RAG  | retrieve=0.015s | llm=1.57s | total=1.59s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | Simple RAG | retrieve=0.255s | llm=2.86s | total=3.12s | q=17. How do institutional power imbalances, transparency deficits, and accountabi
+  17 | Graph RAG  | retrieve=0.019s | llm=2.01s | total=2.03s | q=18. What are Ecologically Critical Areas (ECAs) under the Bangladesh Environment
+  18 | Simple RAG | retrieve=0.273s | llm=2.82s | total=3.09s | q=19. How do economic development pressures, rapid industrialization, and urbaniza
+  19 | Graph RAG  | retrieve=0.017s | llm=3.17s | total=3.18s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | Simple RAG | retrieve=0.355s | llm=1.93s | total=2.28s | q=21. How do the Environment Court Act 2010's jurisdictional limitations, procedur
+  21 | Graph RAG  | retrieve=0.018s | llm=1.90s | total=1.92s | q=22. What is the role of the Department of Environment (DoE) in Bangladesh?
+  22 | Simple RAG | retrieve=0.284s | llm=1.90s | total=2.19s | q=23. How do community protocols, traditional knowledge systems, and indigenous la
+  23 | Graph RAG  | retrieve=60.594s | llm=2.73s | total=63.33s | q=24. What is the Medical Waste Management and Processing Rules 2008?
+  24 | Simple RAG | retrieve=0.351s | llm=2.84s | total=3.19s | q=25. How do ozone layer protection regulations, international phase-out schedules
+  25 | Graph RAG  | retrieve=0.017s | llm=1.65s | total=1.67s | q=26. What are the main goals of the National Environmental Management Action Plan
+  26 | Simple RAG | retrieve=0.291s | llm=2.43s | total=2.72s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from genetically mo
+  27 | Graph RAG  | retrieve=0.015s | llm=1.98s | total=1.99s | q=28. What are the Environmental Conservation Rules 1997 in Bangladesh?
+  28 | Simple RAG | retrieve=0.305s | llm=1.77s | total=2.08s | q=29. How does UNEP's engagement with indigenous peoples, free prior and informed
+  29 | Graph RAG  | retrieve=0.014s | llm=1.80s | total=1.81s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | Simple RAG | retrieve=0.296s | llm=1.80s | total=2.09s | q=31. How do brick kiln regulation, technology modernization requirements, and emi
+  31 | Graph RAG  | retrieve=0.016s | llm=1.61s | total=1.63s | q=32. What are the key objectives of the National Water Policy of Bangladesh 1998?
+  32 | Simple RAG | retrieve=0.299s | llm=2.03s | total=2.33s | q=33. How do poverty, rural dependence on natural resources, and environmental deg
+  33 | Graph RAG  | retrieve=0.013s | llm=1.47s | total=1.49s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | Simple RAG | retrieve=0.278s | llm=2.83s | total=3.11s | q=35. How do the overlapping mandates of multiple government ministries, sectoral
+  35 | Graph RAG  | retrieve=0.014s | llm=1.75s | total=1.77s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | Simple RAG | retrieve=0.264s | llm=2.57s | total=2.84s | q=37. How do enforcement challenges, vested interests, and inspector manipulation
+  37 | Graph RAG  | retrieve=0.019s | llm=1.88s | total=1.90s | q=38. What are National Environmental Quality Standards (NEQS) in Pakistan?
+  38 | Simple RAG | retrieve=0.510s | llm=2.90s | total=3.41s | q=39. How do the UNEP Poverty-Environment Initiative programs in Guatemala and Taj
+  39 | Graph RAG  | retrieve=44.285s | llm=1.93s | total=46.22s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | Simple RAG | retrieve=0.556s | llm=2.53s | total=3.09s | q=41. How do climate finance mechanisms, nationally determined contributions, and
+  41 | Graph RAG  | retrieve=0.014s | llm=1.82s | total=1.83s | q=42. What is the Intergovernmental Platform on Biodiversity and Ecosystem Service
+  42 | Simple RAG | retrieve=0.259s | llm=2.28s | total=2.54s | q=43. How do water rights allocation, river basin management, and inter-sectoral c
+  43 | Graph RAG  | retrieve=0.017s | llm=1.52s | total=1.54s | q=44. What is the role of the Ministry of Environment and Forests in Bangladesh?
+  44 | Simple RAG | retrieve=0.279s | llm=4.00s | total=4.28s | q=45. How do regulatory frameworks for medical waste management, divisional author
+  45 | Graph RAG  | retrieve=56.638s | llm=1.98s | total=58.62s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | Simple RAG | retrieve=0.369s | llm=2.73s | total=3.10s | q=47. How do short-lived climate pollutants such as black carbon, methane, and HFC
+  47 | Graph RAG  | retrieve=0.017s | llm=1.62s | total=1.64s | q=48. What is the Bangladesh Climate Change Strategy and Action Plan (BCCSAP)?
+  48 | Simple RAG | retrieve=0.301s | llm=1.98s | total=2.28s | q=49. How do the structural weaknesses of the Bangladesh Environment Court Act 201
+  49 | Graph RAG  | retrieve=0.015s | llm=2.00s | total=2.02s | q=50. What is the Lifeweb Project implemented by UNEP in Central Africa?
+
+====================================================
+  RUN 3: FIXED MIXED (odd=Graph RAG, even=Simple RAG)
+====================================================
+  Queries        : 49
+  Total time     : 403.38s
+  Avg total      : 8.23s  (±17.68s std dev)
+  p50 total      : 2.55s
+  p95 total      : 46.22s
+  Avg retrieve   : 5.858s
+  Avg LLM        : 2.37s
+====================================================
+
+####################################################
+RUN 4: LLM-CLASSIFIED ROUTING (gpt-4o-mini)
+  simple  -> Simple RAG
+  complex -> Graph RAG
+####################################################
+
+  01 | cls=complex | Graph RAG  | classify=0.796s | retrieve=0.025s | llm=2.76s | total=2.78s | q=1. How do environmental governance frameworks, institutional capa
+  02 | cls=simple  | Simple RAG | classify=0.623s | retrieve=0.319s | llm=1.82s | total=2.13s | q=2. What is the Pakistan Environmental Protection Act 1997?
+  03 | cls=complex | Graph RAG  | classify=0.685s | retrieve=0.019s | llm=2.73s | total=2.74s | q=3. How do regulatory gaps, overlapping mandates, and weak institu
+  04 | cls=simple  | Simple RAG | classify=0.672s | retrieve=0.330s | llm=1.86s | total=2.19s | q=4. What is the Environmental Conservation Act 1995 in Bangladesh?
+  05 | cls=complex | Graph RAG  | classify=0.635s | retrieve=0.018s | llm=2.69s | total=2.71s | q=5. How do stakeholder participation, civil society engagement, an
+  06 | cls=simple  | Simple RAG | classify=0.603s | retrieve=0.422s | llm=1.38s | total=1.80s | q=6. What is the role of UNEP in environmental protection?
+  07 | cls=complex | Graph RAG  | classify=0.746s | retrieve=0.020s | llm=2.84s | total=2.86s | q=7. How do climate change vulnerabilities, geographic exposure, an
+  08 | cls=simple  | Simple RAG | classify=1.314s | retrieve=0.328s | llm=1.29s | total=1.62s | q=8. What is Environmental Impact Assessment (EIA)?
+  09 | cls=complex | Graph RAG  | classify=0.641s | retrieve=41.516s | llm=2.46s | total=43.98s | q=9. How do pollution control laws, monitoring systems, and enforce
+  10 | cls=complex | Graph RAG  | classify=0.965s | retrieve=0.015s | llm=1.52s | total=1.53s | q=10. What are the main environmental issues in Bangladesh?
+  11 | cls=complex | Graph RAG  | classify=0.927s | retrieve=0.020s | llm=2.56s | total=2.58s | q=11. How do legal frameworks governing wildlife conservation, biod
+  12 | cls=simple  | Simple RAG | classify=0.704s | retrieve=0.587s | llm=1.61s | total=2.20s | q=12. What is the function of environmental courts in Bangladesh?
+  13 | cls=simple  | Simple RAG | classify=1.111s | retrieve=0.253s | llm=1.62s | total=1.88s | q=14. What are the key provisions of the Bangladesh Wildlife Conser
+  14 | cls=complex | Graph RAG  | classify=0.674s | retrieve=0.018s | llm=2.27s | total=2.29s | q=15. How do international environmental conventions, multilateral
+  15 | cls=simple  | Simple RAG | classify=0.597s | retrieve=0.528s | llm=1.49s | total=2.02s | q=16. What is the National Environment Policy of Bangladesh 1992?
+  16 | cls=complex | Graph RAG  | classify=0.999s | retrieve=0.022s | llm=2.35s | total=2.38s | q=17. How do institutional power imbalances, transparency deficits,
+  17 | cls=simple  | Simple RAG | classify=0.792s | retrieve=0.513s | llm=1.58s | total=2.09s | q=18. What are Ecologically Critical Areas (ECAs) under the Banglad
+  18 | cls=complex | Graph RAG  | classify=0.654s | retrieve=0.020s | llm=2.25s | total=2.27s | q=19. How do economic development pressures, rapid industrializatio
+  19 | cls=simple  | Simple RAG | classify=0.645s | retrieve=0.530s | llm=1.71s | total=2.24s | q=20. What is the Noise Pollution Control Rules 2006 in Bangladesh?
+  20 | cls=complex | Graph RAG  | classify=1.156s | retrieve=0.020s | llm=2.82s | total=2.84s | q=21. How do the Environment Court Act 2010's jurisdictional limita
+  21 | cls=simple  | Simple RAG | classify=0.675s | retrieve=0.590s | llm=2.17s | total=2.76s | q=22. What is the role of the Department of Environment (DoE) in Ba
+  22 | cls=complex | Graph RAG  | classify=0.645s | retrieve=0.019s | llm=2.00s | total=2.02s | q=23. How do community protocols, traditional knowledge systems, an
+  23 | cls=simple  | Simple RAG | classify=0.584s | retrieve=0.607s | llm=1.68s | total=2.29s | q=24. What is the Medical Waste Management and Processing Rules 200
+  24 | cls=complex | Graph RAG  | classify=0.658s | retrieve=0.021s | llm=2.81s | total=2.83s | q=25. How do ozone layer protection regulations, international phas
+  25 | cls=simple  | Simple RAG | classify=0.678s | retrieve=0.599s | llm=2.79s | total=3.38s | q=26. What are the main goals of the National Environmental Managem
+  26 | cls=complex | Graph RAG  | classify=0.853s | retrieve=0.020s | llm=2.71s | total=2.73s | q=27. How do the Bangladesh Biosafety Rules 2012 address risks from
+  27 | cls=simple  | Simple RAG | classify=1.105s | retrieve=0.611s | llm=1.52s | total=2.13s | q=28. What are the Environmental Conservation Rules 1997 in Banglad
+  28 | cls=complex | Graph RAG  | classify=0.613s | retrieve=0.021s | llm=1.98s | total=2.00s | q=29. How does UNEP's engagement with indigenous peoples, free prio
+  29 | cls=simple  | Simple RAG | classify=1.259s | retrieve=0.400s | llm=1.47s | total=1.87s | q=30. What is the Pakistan Environmental Protection Ordinance 1983?
+  30 | cls=complex | Graph RAG  | classify=1.072s | retrieve=0.020s | llm=2.14s | total=2.16s | q=31. How do brick kiln regulation, technology modernization requir
+  31 | cls=simple  | Simple RAG | classify=0.602s | retrieve=0.351s | llm=1.35s | total=1.70s | q=32. What are the key objectives of the National Water Policy of B
+  32 | cls=complex | Graph RAG  | classify=2.830s | retrieve=0.020s | llm=2.85s | total=2.87s | q=33. How do poverty, rural dependence on natural resources, and en
+  33 | cls=simple  | Simple RAG | classify=0.649s | retrieve=0.315s | llm=2.33s | total=2.64s | q=34. What is the Bangladesh Biodiversity Act of 2017?
+  34 | cls=complex | Graph RAG  | classify=0.775s | retrieve=0.021s | llm=2.26s | total=2.28s | q=35. How do the overlapping mandates of multiple government minist
+  35 | cls=simple  | Simple RAG | classify=0.888s | retrieve=0.317s | llm=1.91s | total=2.23s | q=36. What is UNEP's Indigenous Peoples Policy Guidance?
+  36 | cls=complex | Graph RAG  | classify=0.673s | retrieve=0.020s | llm=2.59s | total=2.61s | q=37. How do enforcement challenges, vested interests, and inspecto
+  37 | cls=simple  | Simple RAG | classify=0.696s | retrieve=0.353s | llm=1.58s | total=1.94s | q=38. What are National Environmental Quality Standards (NEQS) in P
+  38 | cls=complex | Graph RAG  | classify=0.642s | retrieve=0.020s | llm=2.11s | total=2.13s | q=39. How do the UNEP Poverty-Environment Initiative programs in Gu
+  39 | cls=simple  | Simple RAG | classify=0.611s | retrieve=0.296s | llm=4.40s | total=4.70s | q=40. What is the Bangladesh Wildlife Preservation Order of 1973?
+  40 | cls=complex | Graph RAG  | classify=0.718s | retrieve=0.019s | llm=3.57s | total=3.59s | q=41. How do climate finance mechanisms, nationally determined cont
+  41 | cls=simple  | Simple RAG | classify=0.720s | retrieve=0.384s | llm=1.79s | total=2.18s | q=42. What is the Intergovernmental Platform on Biodiversity and Ec
+  42 | cls=complex | Graph RAG  | classify=0.930s | retrieve=0.019s | llm=2.80s | total=2.82s | q=43. How do water rights allocation, river basin management, and i
+  43 | cls=simple  | Simple RAG | classify=0.761s | retrieve=0.407s | llm=2.48s | total=2.88s | q=44. What is the role of the Ministry of Environment and Forests i
+  44 | cls=complex | Graph RAG  | classify=1.058s | retrieve=0.024s | llm=2.13s | total=2.15s | q=45. How do regulatory frameworks for medical waste management, di
+  45 | cls=complex | Graph RAG  | classify=0.825s | retrieve=46.688s | llm=2.09s | total=48.78s | q=46. What is the UN-REDD Programme and what does it do?
+  46 | cls=complex | Graph RAG  | classify=1.586s | retrieve=0.024s | llm=2.57s | total=2.60s | q=47. How do short-lived climate pollutants such as black carbon, m
+  47 | cls=simple  | Simple RAG | classify=0.765s | retrieve=0.562s | llm=2.42s | total=2.98s | q=48. What is the Bangladesh Climate Change Strategy and Action Pla
+  48 | cls=complex | Graph RAG  | classify=1.083s | retrieve=0.021s | llm=1.95s | total=1.97s | q=49. How do the structural weaknesses of the Bangladesh Environmen
+  49 | cls=simple  | Simple RAG | classify=0.632s | retrieve=0.575s | llm=1.93s | total=2.51s | q=50. What is the Lifeweb Project implemented by UNEP in Central Af
+
+====================================================
+  RUN 4: LLM-CLASSIFIED ROUTING (gpt-4o-mini)
+====================================================
+  Queries                : 49
+    -> Classified simple : 23  (46.9%)
+    -> Classified complex: 26  (53.1%)
+  --- Retrieve + LLM (no classifier, comparable to Runs 1-3) ---
+  Total time     : 206.86s
+  Avg total      : 4.22s  (±8.82s std dev)
+  p50 total      : 2.29s
+  p95 total      : 3.59s
+  Avg retrieve   : 2.018s
+  Avg LLM        : 2.20s
+  --- Classifier overhead ---
+  Total classify : 41.53s
+  Avg classify   : 0.847s
+  --- Full pipeline (classify + retrieve + LLM) ---
+  Avg total+cls  : 5.07s  (±8.80s std dev)
+  p50 total+cls  : 3.21s
+  p95 total+cls  : 5.31s
+====================================================
+
+====================================================
+  RETRIEVAL TIME COMPARISON (avg, all runs)
+====================================================
+  Run 1  Simple RAG  avg retrieve : 0.368s
+  Run 2  Graph RAG   avg retrieve : 7.474s
+  Graph overhead vs Simple        : +7.106s  (+1929.2%)
+  Run 4  Classified avg retrieve  : 2.018s
+  Run 4  Avg classifier cost      : 0.847s
+====================================================
+
+====================================================
+====================================================
+
+====================================================
+  RUN 4 CLASSIFICATION BREAKDOWN
+====================================================
+  Total queries         : 49
+  -> Routed Simple RAG  : 23  (46.9%)
+  -> Routed Graph RAG   : 26  (53.1%)
+====================================================
+(.venv) PS C:\Users\muham\OneDrive\Desktop\Research-Projects\project1>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
